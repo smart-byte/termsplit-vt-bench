@@ -1,0 +1,153 @@
+/// Replays one input and prints one JSON line with the time it took and a digest of the final state. Every
+/// iteration uses a fresh terminal. Creating it, its setup bytes, the digest and the snapshot are outside the
+/// timed part.
+///
+/// With `--frame-every-bytes` it also copies what changed on the screen at those points and at the end, as an
+/// embedder does that draws on another thread.
+///
+/// Options and digest match `scripts/benchmarks/ghostty-vt-benchmark.c`, so that the harness can compare the
+/// final states of the two engines.
+namespace tsvt_bench
+
+priv struct Options {
+    corpus: str = ""
+    prefill: str = ""
+    cols: u64 = 120
+    rows: u64 = 80
+    scrollback: u64 = 10_000
+    chunk: u64 = 65536
+    frame_every: u64 = 0
+    iterations: u64 = 1
+    snapshot: str = ""
+    theme: str = ""
+}
+
+priv fn options_parse(args: Vec<str>) -> Options {
+    let o = Options {}
+    for arg in args {
+        let pair = std.text.split_once(arg, "=") catch { std.NotFound {} => continue }
+        let value: str = pair.after
+        match pair.before {
+            "--corpus" => o.corpus = value
+            "--prefill-file" => o.prefill = value
+            "--columns" => o.cols = std.num.parse_u64(value) ?? 0
+            "--rows" => o.rows = std.num.parse_u64(value) ?? 0
+            "--chunk-bytes" => o.chunk = std.num.parse_u64(value) ?? 0
+            "--frame-every-bytes" => o.frame_every = std.num.parse_u64(value) ?? 0
+            "--iterations" => o.iterations = std.num.parse_u64(value) ?? 0
+            "--snapshot-path" => o.snapshot = value
+            "--theme" => o.theme = value
+            "--history" => o.scrollback = history_rows(value)
+            _ => {}
+        }
+    }
+    o
+}
+
+/// Scrollback rows for a `--history` setting: `zero` or `bounded-N` with N rows.
+priv fn history_rows(value: str) -> u64 {
+    if value == "zero" { return 0 }
+    let bounded = std.text.split_once(value, "-") catch { std.NotFound {} => return 10_000 }
+    std.num.parse_u64(bounded.after) ?? 10_000
+}
+
+priv fn feed(mut t: tsvt.Terminal, bytes: [u8]) {
+    let at: u64 = 0
+    while at < bytes.len() {
+        at += t.write(bytes[at..bytes.len()])
+        if at < bytes.len() { drain(mut t) }
+    }
+}
+
+priv fn drain(mut t: tsvt.Terminal) {
+    let replies = std.bytes.Bytes.new()
+    t.take_replies(mut replies)
+    while t.next_event() is .Some(_) {}
+}
+
+/// What a renderer keeps of one row: the cells, the style of each run and the characters of cells that
+/// hold more than one.
+priv struct DrawnRow {
+    row: tsvt.Row
+    styles: Vec<tsvt.Style>
+    scalars: buf<u32>
+}
+
+priv struct Capture {
+    frame: tsvt.Frame
+    rows: Vec<DrawnRow>
+}
+
+priv fn capture_new(rows: u64) -> Capture {
+    let c = Capture { frame: tsvt.Frame.new(), rows: Vec.new<DrawnRow>() }
+    for _ in 0..rows { c.rows.push(DrawnRow { row: tsvt.Row.new(), styles: Vec.new<tsvt.Style>(), scalars: std.buf.new<u32>() }) }
+    c
+}
+
+/// Copies the rows that changed since the last call.
+priv fn capture_take(mut c: Capture, mut t: tsvt.Terminal) {
+    t.update(mut c.frame)
+    let kept = t.scrollback_rows()
+    for y in 0..c.frame.rows() {
+        if c.frame.row_changed(y) { row_draw(mut c.rows[y], t, kept + y) }
+    }
+    c.frame.drawn()
+}
+
+priv fn row_draw(mut d: DrawnRow, t: tsvt.Terminal, index: u64) {
+    if !t.read_row(index, mut d.row) { return }
+    d.styles.clear()
+    d.scalars.clear()
+    for run in std.buf.view_of(d.row.runs) { d.styles.push(t.run_style(d.row, run)) }
+    if !d.row.marks { return }
+    for x in 0..d.row.used {
+        if d.row.cells.get(x) & tsvt.CELL_TAG == tsvt.TAG_CLUSTER { t.row_scalars(d.row, x, mut d.scalars) }
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio } {
+    let o = options_parse(std.os.args())
+    if o.cols == 0 || o.rows == 0 || o.chunk == 0 || o.iterations == 0 { return 2 }
+    let input: Vec<u8> = std.sys.Fs.read(o.corpus) catch { std.sys.IoError {} => return 2 }
+    let theme = Vec.new<u64>()
+    if o.theme.len() != 0 {
+        let listed: Vec<u8> = std.sys.Fs.read(o.theme) catch { std.sys.IoError {} => return 2 }
+        theme = theme_parse(std.text.from_utf8_lossy(listed.view_of())) ?? return 2
+    }
+    let prefill: Vec<u8> = []
+    if o.prefill.len() != 0 { prefill = std.sys.Fs.read(o.prefill) catch { std.sys.IoError {} => return 2 } }
+    let every = o.frame_every
+    let elapsed: u64 = 0
+    let hash: u64 = 0
+    for i in 0..o.iterations {
+        let t = tsvt.Terminal.new(tsvt.Config { cols: o.cols, rows: o.rows, scrollback_rows: o.scrollback })
+        theme_apply(mut t, theme.view_of())
+        feed(mut t, prefill.view_of())
+        let drawn = capture_new(if every != 0 { o.rows } else { 0 })
+        let start = std.perf.now_ns()
+        let at: u64 = 0
+        while at < input.len() {
+            let end = std.num.min(at + o.chunk, input.len())
+            if every != 0 { end = std.num.min(end, (at / every + 1) * every) }
+            feed(mut t, input.view_of()[at..end])
+            at = end
+            if every != 0 && (at % every == 0 || at == input.len()) { capture_take(mut drawn, mut t) }
+        }
+        elapsed += std.perf.now_ns() - start
+        if i + 1 == o.iterations {
+            hash = state_hash(t)
+            if o.snapshot.len() != 0 {
+                std.sys.write_text(o.snapshot, snapshot_json(t)) catch { std.sys.IoError {} => return 3 }
+            }
+        }
+    }
+    let line = "{\"schema\":\"termsplit.vt-adapter.v1\",\"engine\":\"tsvt\",\"columns\":${o.cols},\"rows\":${o.rows},\"chunk_bytes\":${o.chunk},\"input_bytes\":${input.len()},\"processed_bytes\":${input.len() * o.iterations},\"iterations\":${o.iterations},\"elapsed_ns\":$elapsed,\"state_hash\":\"${hex64(hash)}\"}\n"
+    std.sys.Stdio.write_out(line) catch { std.sys.IoError {} => return 3 }
+    0
+}
+
+priv fn hex64(value: u64) -> str {
+    let out = std.bytes.Bytes.new()
+    out.push_hex(value, 16, .Lower)
+    out.into_str() ?? ""
+}

@@ -1,0 +1,25 @@
+{
+  "alacritty": {
+    "revision": "407c3980a89f5e938d0bc3facfa2222fe0af2a79",
+    "url": "https://codeload.github.com/alacritty/alacritty/tar.gz/407c3980a89f5e938d0bc3facfa2222fe0af2a79",
+    "archive_sha256": "c383f85779df799c3d4e51277322819ee209e6160fd0f650cd6c0bf0911e5ac2"
+  },
+  "vtebench": {
+    "revision": "ead80032e57dee2e75f0b51f2ea67528647d9944",
+    "url": "https://codeload.github.com/alacritty/vtebench/tar.gz/ead80032e57dee2e75f0b51f2ea67528647d9944",
+    "archive_sha256": "cadf375d1452ecc3651b77a23d4661a47856a18e579e4f3ecafcffe94f3996c9"
+  },
+  "ghostty": {
+    "revision": "44d45fd828674ec65077366c9aa725a7e4741c71",
+    "zig": "0.17.0",
+    "optimize": "ReleaseFast",
+    "cpu": {
+      "Darwin-arm64": "apple_m1",
+      "default": "baseline"
+    }
+  },
+  "tsvt": {
+    "repository": "https://github.com/smart-byte/termsplit-vt",
+    "commit": "9fce6033a6b561e799930e1a2a2530850a471c90"
+  }
+}

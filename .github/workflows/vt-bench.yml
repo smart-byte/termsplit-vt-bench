@@ -1,0 +1,80 @@
+name: vt-bench
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  BLOOD_VERSION: "0.0.25"
+  ZIG_VERSION: "0.17.0"
+
+jobs:
+  inputs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Offline tests of the harness and the corpus
+        run: python3 -m unittest discover -s scripts/benchmarks -p 'test_*.py'
+
+      - name: Compare the inputs with the projects that they come from
+        run: python3 benchmarks/vt/check-inputs.py
+
+  engines:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Install Zig ${{ env.ZIG_VERSION }} for libghostty-vt
+        run: |
+          set -eu
+          archive="zig-aarch64-macos-${ZIG_VERSION}.tar.xz"
+          curl -fsSL "https://ziglang.org/download/${ZIG_VERSION}/$archive" -o "$RUNNER_TEMP/$archive"
+          (cd "$RUNNER_TEMP" && echo "b607e9b9234790a008116ae5bdb71c6243b84b9fb42a53a9e70fde41c06c536a  $archive" | shasum -a 256 -c -)
+          mkdir -p "$RUNNER_TEMP/zig"
+          tar -xJf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/zig" --strip-components=1
+          echo "$RUNNER_TEMP/zig" >> "$GITHUB_PATH"
+
+      - name: Install Blood ${{ env.BLOOD_VERSION }} for TermSplit VT
+        run: |
+          set -eu
+          archive="blood-${BLOOD_VERSION}-macos-arm64.tar.gz"
+          curl -fsSL "https://github.com/anomalyco/blood/releases/download/v${BLOOD_VERSION}/$archive" -o "$RUNNER_TEMP/$archive"
+          (cd "$RUNNER_TEMP" && echo "d480f13c805a11a829297fd5dcc9cb0cef71fbcbbacae87725dd3edaabdbe566  $archive" | shasum -a 256 -c -)
+          mkdir -p "$HOME/.local/blood"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$HOME/.local/blood"
+          echo "$HOME/.local/blood" >> "$GITHUB_PATH"
+
+      - name: Build libghostty-vt
+        run: |
+          set -euo pipefail
+          benchmarks/vt/build-ghostty.sh "$RUNNER_TEMP/ghostty-src" "$RUNNER_TEMP/ghostty-prefix" \
+            | sed -n 's/^export //p' >> "$GITHUB_ENV"
+
+      - name: Compare the inputs with the projects that they come from, Ghostty included
+        run: python3 benchmarks/vt/check-inputs.py --ghostty "$RUNNER_TEMP/ghostty-src"
+
+      - name: Fetch TermSplit VT at the pinned commit
+        run: |
+          set -eu
+          commit="$(python3 -c 'import json; print(json.load(open("benchmarks/vt/references.json"))["tsvt"]["commit"])')"
+          git init -q "$RUNNER_TEMP/engine"
+          cd "$RUNNER_TEMP/engine"
+          git fetch -q --depth 1 https://github.com/smart-byte/termsplit-vt "$commit"
+          git checkout -q --detach FETCH_HEAD
+          echo "TS_VT_SOURCE=$RUNNER_TEMP/engine/blood" >> "$GITHUB_ENV"
+          echo "TS_VT_BLOOD=$(command -v blood)" >> "$GITHUB_ENV"
+
+      - name: Quick run of the three engines
+        run: python3 benchmarks/vt/run.py --quick --allow-busy

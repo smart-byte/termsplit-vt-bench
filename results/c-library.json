@@ -1,0 +1,455 @@
+{
+  "schema": "termsplit.vt-c-comparison.v1",
+  "quick": false,
+  "rounds": 11,
+  "machine": {
+    "cpu_model": "Apple M3 Max",
+    "total_memory_bytes": 51539607552,
+    "platform": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64",
+    "logical_cpus": 16,
+    "python": "3.15.2"
+  },
+  "finished": "2026-12-31T12:34:44.391476+00:00",
+  "busy": false,
+  "engine_tree_sha256": "9696090ac3497cb522e2b4f901f78366c82d6c1e641c82b2acff59fb905b6a22",
+  "summary": {
+    "stream": {
+      "mib_per_s": {
+        "tsvt-blood": 1292.8396634000976,
+        "tsvt-c": 1230.973976440098,
+        "ghostty-c": 277.2607518534567
+      },
+      "ratios": {
+        "tsvt-blood/ghostty-c": {
+          "geomean": 4.6629018162780325,
+          "min": 1.6397742991882431,
+          "max": 35.13747975237382,
+          "first_faster": 26,
+          "inputs": 26
+        },
+        "tsvt-c/ghostty-c": {
+          "geomean": 4.43977002951617,
+          "min": 1.5635882909291343,
+          "max": 32.037020298538295,
+          "first_faster": 26,
+          "inputs": 26
+        },
+        "tsvt-c/tsvt-blood": {
+          "geomean": 0.9521474404665958,
+          "min": 0.8160717230052252,
+          "max": 0.999524958957984,
+          "first_faster": 0,
+          "inputs": 26
+        }
+      }
+    },
+    "cells": {
+      "mib_per_s": {
+        "tsvt-c": 241.24991158151,
+        "ghostty-c": 182.50232192001
+      },
+      "ratios": {
+        "tsvt-c/ghostty-c": {
+          "geomean": 1.3219005053932884,
+          "min": 0.4120465142727169,
+          "max": 5.24917442032196,
+          "first_faster": 18,
+          "inputs": 26
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "alacritty_fish_cc",
+      "group": "alacritty-recording",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 651.1950651526025,
+          "tsvt-c": 639.8794690324295,
+          "ghostty-c": 167.04624259571165
+        },
+        "cells": {
+          "tsvt-c": 111.70415487940932,
+          "ghostty-c": 104.36565848698683
+        }
+      }
+    },
+    {
+      "id": "alacritty_tmux_git_log",
+      "group": "alacritty-recording",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 771.9733739939177,
+          "tsvt-c": 754.0939674169946,
+          "ghostty-c": 190.72682805792928
+        },
+        "cells": {
+          "tsvt-c": 341.4580287358993,
+          "ghostty-c": 167.31997503854458
+        }
+      }
+    },
+    {
+      "id": "alacritty_tmux_htop",
+      "group": "alacritty-recording",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 1159.0410496867316,
+          "tsvt-c": 1128.9525150338648,
+          "ghostty-c": 284.40875508837854
+        },
+        "cells": {
+          "tsvt-c": 507.5483376015803,
+          "ghostty-c": 258.1647120091644
+        }
+      }
+    },
+    {
+      "id": "alacritty_vim_24bitcolors_bce",
+      "group": "alacritty-recording",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 1190.833864188311,
+          "tsvt-c": 1153.526259592891,
+          "ghostty-c": 275.5616788877066
+        },
+        "cells": {
+          "tsvt-c": 210.6287115741212,
+          "ghostty-c": 177.48316256331432
+        }
+      }
+    },
+    {
+      "id": "alacritty_vim_large_window_scroll",
+      "group": "alacritty-recording",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 1080.9622460092735,
+          "tsvt-c": 1059.604938414939,
+          "ghostty-c": 279.55757727197533
+        },
+        "cells": {
+          "tsvt-c": 262.3095716967787,
+          "ghostty-c": 200.8078916177206
+        }
+      }
+    },
+    {
+      "id": "alacritty_vim_simple_edit",
+      "group": "alacritty-recording",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 894.2225543383125,
+          "tsvt-c": 869.6593533487298,
+          "ghostty-c": 154.74723931549937
+        },
+        "cells": {
+          "tsvt-c": 338.649740609659,
+          "ghostty-c": 128.91181403557712
+        }
+      }
+    },
+    {
+      "id": "alacritty_zsh_tab_completion",
+      "group": "alacritty-recording",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 585.3161591857512,
+          "tsvt-c": 555.2876723571898,
+          "ghostty-c": 90.01150816880423
+        },
+        "cells": {
+          "tsvt-c": 24.771553482119106,
+          "ghostty-c": 36.86402209995711
+        }
+      }
+    },
+    {
+      "id": "vtebench_cursor_motion",
+      "group": "vtebench",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 1298.3504157607604,
+          "tsvt-c": 1247.46015290173,
+          "ghostty-c": 378.9292076424621
+        },
+        "cells": {
+          "tsvt-c": 281.66396410537703,
+          "ghostty-c": 285.07200832923866
+        }
+      }
+    },
+    {
+      "id": "vtebench_dense_cells",
+      "group": "vtebench",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 1279.2296807460564,
+          "tsvt-c": 1275.951957592194,
+          "ghostty-c": 415.66018537877073
+        },
+        "cells": {
+          "tsvt-c": 787.7008557831,
+          "ghostty-c": 364.2297262626337
+        }
+      }
+    },
+    {
+      "id": "vtebench_light_cells",
+      "group": "vtebench",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 8967.592863214451,
+          "tsvt-c": 7318.198959092779,
+          "ghostty-c": 2256.3777682222535
+        },
+        "cells": {
+          "tsvt-c": 257.4007091113968,
+          "ghostty-c": 598.8418489303347
+        }
+      }
+    },
+    {
+      "id": "vtebench_medium_cells",
+      "group": "vtebench",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 888.5038063030577,
+          "tsvt-c": 881.7177806928354,
+          "ghostty-c": 252.10295395020697
+        },
+        "cells": {
+          "tsvt-c": 215.80856518816097,
+          "ghostty-c": 178.9639934225364
+        }
+      }
+    },
+    {
+      "id": "vtebench_scrolling",
+      "group": "vtebench",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 1409.4442868234562,
+          "tsvt-c": 1349.1680130586137,
+          "ghostty-c": 113.29519061915822
+        },
+        "cells": {
+          "tsvt-c": 251.8609727430458,
+          "ghostty-c": 98.52648172881132
+        }
+      }
+    },
+    {
+      "id": "vtebench_scrolling_bottom_region",
+      "group": "vtebench",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 2873.8108632661647,
+          "tsvt-c": 2657.5809199318574,
+          "ghostty-c": 93.63685546631154
+        },
+        "cells": {
+          "tsvt-c": 284.55144345186767,
+          "ghostty-c": 87.34132991731688
+        }
+      }
+    },
+    {
+      "id": "vtebench_scrolling_bottom_small_region",
+      "group": "vtebench",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 3823.7939333316936,
+          "tsvt-c": 3486.390165797221,
+          "ghostty-c": 108.82379613675523
+        },
+        "cells": {
+          "tsvt-c": 505.0952591936198,
+          "ghostty-c": 96.22375229867853
+        }
+      }
+    },
+    {
+      "id": "vtebench_scrolling_fullscreen",
+      "group": "vtebench",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 5210.127622245043,
+          "tsvt-c": 4503.634605786464,
+          "ghostty-c": 2327.0914377259815
+        },
+        "cells": {
+          "tsvt-c": 258.5384716397054,
+          "ghostty-c": 627.449723961478
+        }
+      }
+    },
+    {
+      "id": "vtebench_scrolling_top_region",
+      "group": "vtebench",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 2282.3010973353294,
+          "tsvt-c": 2165.766291916095,
+          "ghostty-c": 97.95438590762902
+        },
+        "cells": {
+          "tsvt-c": 274.7755999267265,
+          "ghostty-c": 87.50948019368765
+        }
+      }
+    },
+    {
+      "id": "vtebench_scrolling_top_small_region",
+      "group": "vtebench",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 2900.2194015977307,
+          "tsvt-c": 2732.42142218395,
+          "ghostty-c": 107.54615522495071
+        },
+        "cells": {
+          "tsvt-c": 479.9838321235495,
+          "ghostty-c": 94.71690170490423
+        }
+      }
+    },
+    {
+      "id": "vtebench_sync_medium_cells",
+      "group": "vtebench",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 883.6629137665504,
+          "tsvt-c": 852.6066224552978,
+          "ghostty-c": 261.83807950144336
+        },
+        "cells": {
+          "tsvt-c": 219.85056968665342,
+          "ghostty-c": 187.52438472797365
+        }
+      }
+    },
+    {
+      "id": "vtebench_unicode",
+      "group": "vtebench",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 2202.822540079172,
+          "tsvt-c": 2050.988328706671,
+          "ghostty-c": 1148.3862605835325
+        },
+        "cells": {
+          "tsvt-c": 229.9259108482921,
+          "ghostty-c": 474.9585891114249
+        }
+      }
+    },
+    {
+      "id": "ghostty_mixed",
+      "group": "ghostty-generator",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 230.6763483013569,
+          "tsvt-c": 228.96546827465968,
+          "ghostty-c": 100.78742179896558
+        },
+        "cells": {
+          "tsvt-c": 116.36219371448863,
+          "ghostty-c": 79.62160178624414
+        }
+      }
+    },
+    {
+      "id": "ghostty_plain",
+      "group": "ghostty-generator",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 4049.0074553370137,
+          "tsvt-c": 3651.2589312523555,
+          "ghostty-c": 1072.4412614432817
+        },
+        "cells": {
+          "tsvt-c": 262.42071052295,
+          "ghostty-c": 467.9134344672136
+        }
+      }
+    },
+    {
+      "id": "ghostty_styled_ascii",
+      "group": "ghostty-generator",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 560.0343259986442,
+          "tsvt-c": 551.959069965954,
+          "ghostty-c": 236.6565216393065
+        },
+        "cells": {
+          "tsvt-c": 168.84272297957236,
+          "ghostty-c": 153.5113514381271
+        }
+      }
+    },
+    {
+      "id": "ghostty_unicode",
+      "group": "ghostty-generator",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 453.5326630404583,
+          "tsvt-c": 429.08275058355946,
+          "ghostty-c": 216.54686907315525
+        },
+        "cells": {
+          "tsvt-c": 155.37550841726812,
+          "ghostty-c": 143.29915813205108
+        }
+      }
+    },
+    {
+      "id": "kitty_ascii",
+      "group": "kitty",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 1251.2189061617908,
+          "tsvt-c": 1234.0532036142367,
+          "ghostty-c": 588.137186680919
+        },
+        "cells": {
+          "tsvt-c": 222.65241180415393,
+          "ghostty-c": 341.4213963649283
+        }
+      }
+    },
+    {
+      "id": "kitty_unicode",
+      "group": "kitty",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 1144.0843968918807,
+          "tsvt-c": 1090.9287745883285,
+          "ghostty-c": 697.7084574738428
+        },
+        "cells": {
+          "tsvt-c": 205.23651043438812,
+          "ghostty-c": 361.96473756325884
+        }
+      }
+    },
+    {
+      "id": "kitty_csi",
+      "group": "kitty",
+      "mib_per_s": {
+        "stream": {
+          "tsvt-blood": 433.20210974611035,
+          "tsvt-c": 432.996320964493,
+          "ghostty-c": 194.29942253888038
+        },
+        "cells": {
+          "tsvt-c": 348.143331815849,
+          "ghostty-c": 188.09064075074144
+        }
+      }
+    }
+  ]
+}

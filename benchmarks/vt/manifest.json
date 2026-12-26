@@ -1,0 +1,687 @@
+{
+  "schema": "termsplit.vt-external-corpus.v1",
+  "version": 1,
+  "cases": [
+    {
+      "id": "alacritty_fish_cc",
+      "group": "alacritty-recording",
+      "columns": 105,
+      "rows": 29,
+      "history": "zero",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/alacritty_fish_cc.vt.gz",
+        "sha256": "c386b6e20fec74bbf79552736a45ac1b7f771236d91e21968cb05680e8fd126c",
+        "bytes": 2465,
+        "gzip_sha256": "e95d30531807f3f3fdd40cbb1722cee60b1891a4a91b1b6d1ac4ca59cb7bef9d"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/alacritty/tree/407c3980a89f5e938d0bc3facfa2222fe0af2a79/alacritty_terminal/tests/ref/fish_cc",
+        "transformation": "none; complete original byte stream",
+        "expected_grid": "https://github.com/alacritty/alacritty/blob/407c3980a89f5e938d0bc3facfa2222fe0af2a79/alacritty_terminal/tests/ref/fish_cc/grid.json"
+      },
+      "alacritty_grid": {
+        "path": "corpus/alacritty_fish_cc.grid.json.gz",
+        "sha256": "95797f21287a12f60b47ef373e0e7a80454a325f685469a587f73f4328c1d58e",
+        "bytes": 274305,
+        "gzip_sha256": "b0dc79adbf45801b696effd51876175820a14b3bd6170d775e88bad7666c958b"
+      }
+    },
+    {
+      "id": "alacritty_tmux_git_log",
+      "group": "alacritty-recording",
+      "columns": 105,
+      "rows": 29,
+      "history": "zero",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/alacritty_tmux_git_log.vt.gz",
+        "sha256": "088731489a0130027d9af8f1c32ab97fb0f712ba3b4817e188deaf7ae33cbce4",
+        "bytes": 12913,
+        "gzip_sha256": "63e8d0c898081c8c4bf462558efadb8a3484d66e88a8fd456fd733df1a96ae8b"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/alacritty/tree/407c3980a89f5e938d0bc3facfa2222fe0af2a79/alacritty_terminal/tests/ref/tmux_git_log",
+        "transformation": "none; complete original byte stream",
+        "expected_grid": "https://github.com/alacritty/alacritty/blob/407c3980a89f5e938d0bc3facfa2222fe0af2a79/alacritty_terminal/tests/ref/tmux_git_log/grid.json"
+      },
+      "alacritty_grid": {
+        "path": "corpus/alacritty_tmux_git_log.grid.json.gz",
+        "sha256": "eb769193e868591af700f00b2a66c2788427d5870757d998287b1df6d1621809",
+        "bytes": 272503,
+        "gzip_sha256": "362e5984d2feb2cd42d781a3a6e4747366a14237bdca1ff5260f029dc5d600e8"
+      }
+    },
+    {
+      "id": "alacritty_tmux_htop",
+      "group": "alacritty-recording",
+      "columns": 105,
+      "rows": 29,
+      "history": "zero",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/alacritty_tmux_htop.vt.gz",
+        "sha256": "ebf85521e68cd8133ac20282a89e86f02277f87a84cfb00fccc054834347d4ab",
+        "bytes": 51126,
+        "gzip_sha256": "cc506888553462f72a7bdeb5c1794f30b648a814721ce3aa8b86458e6a0eb9f4"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/alacritty/tree/407c3980a89f5e938d0bc3facfa2222fe0af2a79/alacritty_terminal/tests/ref/tmux_htop",
+        "transformation": "none; complete original byte stream",
+        "expected_grid": "https://github.com/alacritty/alacritty/blob/407c3980a89f5e938d0bc3facfa2222fe0af2a79/alacritty_terminal/tests/ref/tmux_htop/grid.json"
+      },
+      "alacritty_grid": {
+        "path": "corpus/alacritty_tmux_htop.grid.json.gz",
+        "sha256": "a6815dd0b7456da96de734438561c6af1f93d3c11d51caf5114fd42927cfef08",
+        "bytes": 270048,
+        "gzip_sha256": "f0d60731578e89465b148ff4bcbd40064e202e5db1deed59cdc38d2cc1178c55"
+      }
+    },
+    {
+      "id": "alacritty_vim_24bitcolors_bce",
+      "group": "alacritty-recording",
+      "columns": 174,
+      "rows": 96,
+      "history": "zero",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/alacritty_vim_24bitcolors_bce.vt.gz",
+        "sha256": "1bea3eb169cb672625a627aed12f6ce58db1d4a35aa2e7fd2bf706218d6b607a",
+        "bytes": 350752,
+        "gzip_sha256": "1e6d526b63f4776806754b5db6168510b7a9d0155197867b5852437dcfff9e44"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/alacritty/tree/407c3980a89f5e938d0bc3facfa2222fe0af2a79/alacritty_terminal/tests/ref/vim_24bitcolors_bce",
+        "transformation": "none; complete original byte stream",
+        "expected_grid": "https://github.com/alacritty/alacritty/blob/407c3980a89f5e938d0bc3facfa2222fe0af2a79/alacritty_terminal/tests/ref/vim_24bitcolors_bce/grid.json"
+      },
+      "alacritty_grid": {
+        "path": "corpus/alacritty_vim_24bitcolors_bce.grid.json.gz",
+        "sha256": "8cde6fcc6cdcf33dd215086a84ab682009a9810ff6853f3a9d2a8b0c200198db",
+        "bytes": 1672534,
+        "gzip_sha256": "6bd1e3cc8d1083ebddb488b2e08fbeaa574812b26ce063a2537ebaefb0388666"
+      }
+    },
+    {
+      "id": "alacritty_vim_large_window_scroll",
+      "group": "alacritty-recording",
+      "columns": 172,
+      "rows": 47,
+      "history": "zero",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/alacritty_vim_large_window_scroll.vt.gz",
+        "sha256": "6f1b0d240cab8f32ed9aeb635132b614a6bc433810c27d3f0382779d5ba3ffe2",
+        "bytes": 303187,
+        "gzip_sha256": "e4376e86d4a315bc09fe2f82a6d94557744828c54a462829ea852c57b0e6c778"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/alacritty/tree/407c3980a89f5e938d0bc3facfa2222fe0af2a79/alacritty_terminal/tests/ref/vim_large_window_scroll",
+        "transformation": "none; complete original byte stream",
+        "expected_grid": "https://github.com/alacritty/alacritty/blob/407c3980a89f5e938d0bc3facfa2222fe0af2a79/alacritty_terminal/tests/ref/vim_large_window_scroll/grid.json"
+      },
+      "alacritty_grid": {
+        "path": "corpus/alacritty_vim_large_window_scroll.grid.json.gz",
+        "sha256": "92bafdb069b5c37f917d4d701f51cf26a7e58a33ef888159d01c21a8eaa12dfd",
+        "bytes": 792190,
+        "gzip_sha256": "2e871872a7f514e78249d8b3cdedef5a85dcb748031569c75eab7a8af7ccb706"
+      }
+    },
+    {
+      "id": "alacritty_vim_simple_edit",
+      "group": "alacritty-recording",
+      "columns": 80,
+      "rows": 24,
+      "history": "zero",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/alacritty_vim_simple_edit.vt.gz",
+        "sha256": "041f7871a9227e7765f826dc0aaff953e5b6ec4a90304a6704b7f5af246fe6f1",
+        "bytes": 5061,
+        "gzip_sha256": "175563a234737c8d4261cdaf4dbed24df3990f90d17488089789e9b3cad7baad"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/alacritty/tree/407c3980a89f5e938d0bc3facfa2222fe0af2a79/alacritty_terminal/tests/ref/vim_simple_edit",
+        "transformation": "none; complete original byte stream",
+        "expected_grid": "https://github.com/alacritty/alacritty/blob/407c3980a89f5e938d0bc3facfa2222fe0af2a79/alacritty_terminal/tests/ref/vim_simple_edit/grid.json"
+      },
+      "alacritty_grid": {
+        "path": "corpus/alacritty_vim_simple_edit.grid.json.gz",
+        "sha256": "600cf3560b3538f99f455b82882464af895be6367807768d587cb1c287253e2f",
+        "bytes": 201768,
+        "gzip_sha256": "0f09899fff5ae0359ceaa9f8d395238f10629d89c959fccfe6ae66a74ec171a0"
+      }
+    },
+    {
+      "id": "alacritty_zsh_tab_completion",
+      "group": "alacritty-recording",
+      "columns": 105,
+      "rows": 29,
+      "history": "zero",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/alacritty_zsh_tab_completion.vt.gz",
+        "sha256": "f559b6e162fbd0ced9dacfc9986a3bd7101382319af6d57005534911f4c669d7",
+        "bytes": 433,
+        "gzip_sha256": "79becd78434b19dec995a98c4c5b671ec76fc4752d0d5862b8e10aead0c40b74"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/alacritty/tree/407c3980a89f5e938d0bc3facfa2222fe0af2a79/alacritty_terminal/tests/ref/zsh_tab_completion",
+        "transformation": "none; complete original byte stream",
+        "expected_grid": "https://github.com/alacritty/alacritty/blob/407c3980a89f5e938d0bc3facfa2222fe0af2a79/alacritty_terminal/tests/ref/zsh_tab_completion/grid.json"
+      },
+      "alacritty_grid": {
+        "path": "corpus/alacritty_zsh_tab_completion.grid.json.gz",
+        "sha256": "b186211108f3d5da50a09c21c8ad4a5c3ff65904a47801281b0fc710192d69ef",
+        "bytes": 274729,
+        "gzip_sha256": "f4ae2562e554fbd8c9a77e35c9505a38a5136163fe60d96458edb3060179c951"
+      }
+    },
+    {
+      "id": "vtebench_cursor_motion",
+      "group": "vtebench",
+      "columns": 120,
+      "rows": 80,
+      "history": "zero",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/vtebench_cursor_motion.vt.gz",
+        "sha256": "1d67935fd3d99b5be5dafd99f0ac21774a6f6584d68c3c5e9ba122b5aabc0bce",
+        "bytes": 2243280,
+        "gzip_sha256": "705af8151a9f5ba7ad45abe4aee80994cc0da3dc083797bb738b3b8de662b215"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/vtebench/tree/ead80032e57dee2e75f0b51f2ea67528647d9944/benchmarks/cursor_motion",
+        "original_unit_bytes": 2243280,
+        "repeats": 1,
+        "transformation": "reviewed original shell generator; fixed 120x80; complete unit repeats to >=1 MiB; PTY ONLCR (LF -> CR LF)",
+        "subtype": "stress"
+      }
+    },
+    {
+      "id": "vtebench_dense_cells",
+      "group": "vtebench",
+      "columns": 120,
+      "rows": 80,
+      "history": "zero",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/vtebench_dense_cells.vt.gz",
+        "sha256": "8ec582e880cdbb35fc956c381e234dd5bf6a52d03962f02c2a2f2d53d62f0af2",
+        "bytes": 6739278,
+        "gzip_sha256": "d84985d248d555df4bccc8ac9d55df12b0bbcbc2a6be1bcbc126c2ffa66ff4f8"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/vtebench/tree/ead80032e57dee2e75f0b51f2ea67528647d9944/benchmarks/dense_cells",
+        "original_unit_bytes": 6739278,
+        "repeats": 1,
+        "transformation": "reviewed original shell generator; fixed 120x80; complete unit repeats to >=1 MiB; PTY ONLCR (LF -> CR LF)",
+        "subtype": "stress"
+      },
+      "setup": {
+        "path": "corpus/vtebench_dense_cells.setup.gz",
+        "sha256": "b7c9b6f9082bb2a92f63566d8800008f96b5dee9d380c2d460b2466ad1496440",
+        "bytes": 8,
+        "gzip_sha256": "23033de53e288493edf357625ee8b2ef582f6efe8498eabaddb3066ebd1446dc"
+      }
+    },
+    {
+      "id": "vtebench_light_cells",
+      "group": "vtebench",
+      "columns": 120,
+      "rows": 80,
+      "history": "zero",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/vtebench_light_cells.vt.gz",
+        "sha256": "d3c150c22152b49c1541412f62f6d95346eb5031e0eb24cadabb82e2cace05ed",
+        "bytes": 1248390,
+        "gzip_sha256": "a9a2990447d5127e244b1c05c957bca4da7719e2ab2a1ef44b88a49d0871515b"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/vtebench/tree/ead80032e57dee2e75f0b51f2ea67528647d9944/benchmarks/light_cells",
+        "original_unit_bytes": 249678,
+        "repeats": 5,
+        "transformation": "reviewed original shell generator; fixed 120x80; complete unit repeats to >=1 MiB; PTY ONLCR (LF -> CR LF)",
+        "subtype": "stress"
+      },
+      "setup": {
+        "path": "corpus/vtebench_light_cells.setup.gz",
+        "sha256": "b7c9b6f9082bb2a92f63566d8800008f96b5dee9d380c2d460b2466ad1496440",
+        "bytes": 8,
+        "gzip_sha256": "23033de53e288493edf357625ee8b2ef582f6efe8498eabaddb3066ebd1446dc"
+      }
+    },
+    {
+      "id": "vtebench_medium_cells",
+      "group": "vtebench",
+      "columns": 120,
+      "rows": 80,
+      "history": "zero",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/vtebench_medium_cells.vt.gz",
+        "sha256": "3d8667e1c9f55fa4d48fd5d5ced49b405c32a7b97d8ded90192b1f46a4cd17a4",
+        "bytes": 1072566,
+        "gzip_sha256": "0f51990dd052939ea8b6c5b34247c65933095729c6e089d348659d626116e487"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/vtebench/tree/ead80032e57dee2e75f0b51f2ea67528647d9944/benchmarks/medium_cells",
+        "original_unit_bytes": 178345,
+        "repeats": 6,
+        "transformation": "reviewed original shell generator; fixed 120x80; complete unit repeats to >=1 MiB; PTY ONLCR (LF -> CR LF)",
+        "subtype": "recorded-vim"
+      }
+    },
+    {
+      "id": "vtebench_scrolling",
+      "group": "vtebench",
+      "columns": 120,
+      "rows": 80,
+      "history": "bounded-10000",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/vtebench_scrolling.vt.gz",
+        "sha256": "45ac116bf1938ff6984e867593dc40f8b978212103fd639df20d80dd843b7fe2",
+        "bytes": 1572864,
+        "gzip_sha256": "c3e4e3c881d56b3ca3245a3d86ef2fd8337b0a72edb97853f120dbf83c4fac8f"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/vtebench/tree/ead80032e57dee2e75f0b51f2ea67528647d9944/benchmarks/scrolling",
+        "original_unit_bytes": 2,
+        "repeats": 524288,
+        "transformation": "reviewed original shell generator; fixed 120x80; complete unit repeats to >=1 MiB; PTY ONLCR (LF -> CR LF)",
+        "subtype": "stress"
+      },
+      "setup": {
+        "path": "corpus/vtebench_scrolling.setup.gz",
+        "sha256": "a0de2e161b58dc6f50e6faec0a5c3ef3d102fd9fb7ff9895573ae1691b3005b9",
+        "bytes": 300003,
+        "gzip_sha256": "a6657b4b7bf1e05030738a6406a7d7e76ecaed754f0e8bab4006ca78bdc44326"
+      }
+    },
+    {
+      "id": "vtebench_scrolling_bottom_region",
+      "group": "vtebench",
+      "columns": 120,
+      "rows": 80,
+      "history": "zero",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/vtebench_scrolling_bottom_region.vt.gz",
+        "sha256": "45ac116bf1938ff6984e867593dc40f8b978212103fd639df20d80dd843b7fe2",
+        "bytes": 1572864,
+        "gzip_sha256": "c3e4e3c881d56b3ca3245a3d86ef2fd8337b0a72edb97853f120dbf83c4fac8f"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/vtebench/tree/ead80032e57dee2e75f0b51f2ea67528647d9944/benchmarks/scrolling_bottom_region",
+        "original_unit_bytes": 2,
+        "repeats": 524288,
+        "transformation": "reviewed original shell generator; fixed 120x80; complete unit repeats to >=1 MiB; PTY ONLCR (LF -> CR LF)",
+        "subtype": "stress"
+      },
+      "setup": {
+        "path": "corpus/vtebench_scrolling_bottom_region.setup.gz",
+        "sha256": "e642ccb6869557631d8fdf02df529d0262304baf89dbbdfce825e128da0a8c06",
+        "bytes": 15,
+        "gzip_sha256": "206887fa198894cddeafe0e291110c25e5ea8d44d7f2731916f9a5adbfeddbc0"
+      }
+    },
+    {
+      "id": "vtebench_scrolling_bottom_small_region",
+      "group": "vtebench",
+      "columns": 120,
+      "rows": 80,
+      "history": "zero",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/vtebench_scrolling_bottom_small_region.vt.gz",
+        "sha256": "45ac116bf1938ff6984e867593dc40f8b978212103fd639df20d80dd843b7fe2",
+        "bytes": 1572864,
+        "gzip_sha256": "c3e4e3c881d56b3ca3245a3d86ef2fd8337b0a72edb97853f120dbf83c4fac8f"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/vtebench/tree/ead80032e57dee2e75f0b51f2ea67528647d9944/benchmarks/scrolling_bottom_small_region",
+        "original_unit_bytes": 2,
+        "repeats": 524288,
+        "transformation": "reviewed original shell generator; fixed 120x80; complete unit repeats to >=1 MiB; PTY ONLCR (LF -> CR LF)",
+        "subtype": "stress"
+      },
+      "setup": {
+        "path": "corpus/vtebench_scrolling_bottom_small_region.setup.gz",
+        "sha256": "c5193a0ab0072df1dd46070c5908599c958792293c281a187287829da7cac0ff",
+        "bytes": 15,
+        "gzip_sha256": "de946fcd82816a018baf03a640e1316fbcef60b1bd87e2124aaf8df4a34a9eda"
+      }
+    },
+    {
+      "id": "vtebench_scrolling_fullscreen",
+      "group": "vtebench",
+      "columns": 120,
+      "rows": 80,
+      "history": "bounded-10000",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/vtebench_scrolling_fullscreen.vt.gz",
+        "sha256": "50b6ac284d90db28d56e4c0c6e0e55c4b5e4152d70221a298bc4511d33c008f7",
+        "bytes": 1059448,
+        "gzip_sha256": "d044b049beee22daba127e084172560114329be5eeb7ac5862c653f3e79a8c3e"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/vtebench/tree/ead80032e57dee2e75f0b51f2ea67528647d9944/benchmarks/scrolling_fullscreen",
+        "original_unit_bytes": 3146,
+        "repeats": 334,
+        "transformation": "reviewed original shell generator; fixed 120x80; complete unit repeats to >=1 MiB; PTY ONLCR (LF -> CR LF)",
+        "subtype": "stress"
+      },
+      "setup": {
+        "path": "corpus/vtebench_scrolling_fullscreen.setup.gz",
+        "sha256": "a0de2e161b58dc6f50e6faec0a5c3ef3d102fd9fb7ff9895573ae1691b3005b9",
+        "bytes": 300003,
+        "gzip_sha256": "a6657b4b7bf1e05030738a6406a7d7e76ecaed754f0e8bab4006ca78bdc44326"
+      }
+    },
+    {
+      "id": "vtebench_scrolling_top_region",
+      "group": "vtebench",
+      "columns": 120,
+      "rows": 80,
+      "history": "zero",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/vtebench_scrolling_top_region.vt.gz",
+        "sha256": "45ac116bf1938ff6984e867593dc40f8b978212103fd639df20d80dd843b7fe2",
+        "bytes": 1572864,
+        "gzip_sha256": "c3e4e3c881d56b3ca3245a3d86ef2fd8337b0a72edb97853f120dbf83c4fac8f"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/vtebench/tree/ead80032e57dee2e75f0b51f2ea67528647d9944/benchmarks/scrolling_top_region",
+        "original_unit_bytes": 2,
+        "repeats": 524288,
+        "transformation": "reviewed original shell generator; fixed 120x80; complete unit repeats to >=1 MiB; PTY ONLCR (LF -> CR LF)",
+        "subtype": "stress"
+      },
+      "setup": {
+        "path": "corpus/vtebench_scrolling_top_region.setup.gz",
+        "sha256": "36a5aac83037998d2fd6e06ff4511c3d232f3d576902e01a84035ce44af6f11d",
+        "bytes": 15,
+        "gzip_sha256": "c74adfeceb8db3733c6ee855ba8bea3315dc4d5801217d46a878a5e56f9e4461"
+      }
+    },
+    {
+      "id": "vtebench_scrolling_top_small_region",
+      "group": "vtebench",
+      "columns": 120,
+      "rows": 80,
+      "history": "zero",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/vtebench_scrolling_top_small_region.vt.gz",
+        "sha256": "45ac116bf1938ff6984e867593dc40f8b978212103fd639df20d80dd843b7fe2",
+        "bytes": 1572864,
+        "gzip_sha256": "c3e4e3c881d56b3ca3245a3d86ef2fd8337b0a72edb97853f120dbf83c4fac8f"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/vtebench/tree/ead80032e57dee2e75f0b51f2ea67528647d9944/benchmarks/scrolling_top_small_region",
+        "original_unit_bytes": 2,
+        "repeats": 524288,
+        "transformation": "reviewed original shell generator; fixed 120x80; complete unit repeats to >=1 MiB; PTY ONLCR (LF -> CR LF)",
+        "subtype": "stress"
+      },
+      "setup": {
+        "path": "corpus/vtebench_scrolling_top_small_region.setup.gz",
+        "sha256": "ebf34f183405401e4c3b6b39a5351f138f24fefbbb1459f9e2ad20444dfc6f56",
+        "bytes": 16,
+        "gzip_sha256": "1f0519089fd51ca415ec0d95cdcfb846f30dc8c4b8d11cb41e5c50af11792864"
+      }
+    },
+    {
+      "id": "vtebench_sync_medium_cells",
+      "group": "vtebench",
+      "columns": 120,
+      "rows": 80,
+      "history": "zero",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/vtebench_sync_medium_cells.vt.gz",
+        "sha256": "3582c31925820d2a6f5b2b4ed2408baf5de4f0b7f2789cf123d96259beb90d00",
+        "bytes": 1116918,
+        "gzip_sha256": "7684652637f91c6d9c8109df64ae49e45497e8e07073c6c99642e41e4ba339c4"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/vtebench/tree/ead80032e57dee2e75f0b51f2ea67528647d9944/benchmarks/sync_medium_cells",
+        "original_unit_bytes": 185737,
+        "repeats": 6,
+        "transformation": "reviewed original shell generator; fixed 120x80; complete unit repeats to >=1 MiB; PTY ONLCR (LF -> CR LF)",
+        "subtype": "recorded-vim"
+      }
+    },
+    {
+      "id": "vtebench_unicode",
+      "group": "vtebench",
+      "columns": 120,
+      "rows": 80,
+      "history": "zero",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/vtebench_unicode.vt.gz",
+        "sha256": "bd606a3a256db6ed97025601b936e64078080551e478a84923b0fb9420b921d2",
+        "bytes": 1106384,
+        "gzip_sha256": "e534918abf0191b0b0be262d4cc05f13a8f8762eee9dfe814be69fdf8b1a126d"
+      },
+      "provenance": {
+        "source": "https://github.com/alacritty/vtebench/tree/ead80032e57dee2e75f0b51f2ea67528647d9944/benchmarks/unicode",
+        "original_unit_bytes": 138296,
+        "repeats": 8,
+        "transformation": "reviewed original shell generator; fixed 120x80; complete unit repeats to >=1 MiB; PTY ONLCR (LF -> CR LF)",
+        "subtype": "stress"
+      },
+      "setup": {
+        "path": "corpus/vtebench_unicode.setup.gz",
+        "sha256": "b7c9b6f9082bb2a92f63566d8800008f96b5dee9d380c2d460b2466ad1496440",
+        "bytes": 8,
+        "gzip_sha256": "23033de53e288493edf357625ee8b2ef582f6efe8498eabaddb3066ebd1446dc"
+      }
+    },
+    {
+      "id": "ghostty_mixed",
+      "group": "ghostty-generator",
+      "columns": 120,
+      "rows": 80,
+      "history": "bounded-10000",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/ghostty_mixed.vt.gz",
+        "sha256": "c7f83f7befe82e4db0bc7f7b4342d062e4849e2a535b7247a06735ee66b5242a",
+        "bytes": 4194252,
+        "gzip_sha256": "bf4adf2609f837de4860e74f9225ca96076c5393f3b0a08c6a9f84b247e9b594"
+      },
+      "provenance": {
+        "seed": 42,
+        "arguments": [
+          "--style-rate=0.3",
+          "--weight-two=0.5",
+          "--weight-three=0.25",
+          "--weight-four=0.1",
+          "--grapheme-rate=0.05",
+          "--osc8-rate=0.1"
+        ],
+        "source_revision": "7fd93e09ca6cbca7c4c4c0dbf2817ca49a82a2a4",
+        "source": "https://github.com/ghostty-org/ghostty/blob/7fd93e09ca6cbca7c4c4c0dbf2817ca49a82a2a4/src/synthetic/cli/Styled.zig",
+        "transformation": "unmodified upstream generator, fixed 4 MiB capacity trimmed to last complete CR LF line"
+      }
+    },
+    {
+      "id": "ghostty_plain",
+      "group": "ghostty-generator",
+      "columns": 120,
+      "rows": 80,
+      "history": "bounded-10000",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/ghostty_plain.vt.gz",
+        "sha256": "4da548867529a4928a9de801337baa8d85e685db257df748c1455db61697b984",
+        "bytes": 4194295,
+        "gzip_sha256": "c0e91273b45aab616210151f933351129e56c5661de7c901b0aa04c486f0882a"
+      },
+      "provenance": {
+        "seed": 42,
+        "arguments": [],
+        "source_revision": "7fd93e09ca6cbca7c4c4c0dbf2817ca49a82a2a4",
+        "source": "https://github.com/ghostty-org/ghostty/blob/7fd93e09ca6cbca7c4c4c0dbf2817ca49a82a2a4/src/synthetic/cli/Styled.zig",
+        "transformation": "unmodified upstream generator, fixed 4 MiB capacity trimmed to last complete CR LF line"
+      }
+    },
+    {
+      "id": "ghostty_styled_ascii",
+      "group": "ghostty-generator",
+      "columns": 120,
+      "rows": 80,
+      "history": "bounded-10000",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/ghostty_styled_ascii.vt.gz",
+        "sha256": "a4930c875dcfac15804e0e0cdb15f84abcdda91d0f6007831f6ff4348c996378",
+        "bytes": 4194271,
+        "gzip_sha256": "7438dc81754b5bdd0ee6fd7d028088ef2c7ae97dbecea790c04e296c214f3456"
+      },
+      "provenance": {
+        "seed": 42,
+        "arguments": [
+          "--style-rate=0.8"
+        ],
+        "source_revision": "7fd93e09ca6cbca7c4c4c0dbf2817ca49a82a2a4",
+        "source": "https://github.com/ghostty-org/ghostty/blob/7fd93e09ca6cbca7c4c4c0dbf2817ca49a82a2a4/src/synthetic/cli/Styled.zig",
+        "transformation": "unmodified upstream generator, fixed 4 MiB capacity trimmed to last complete CR LF line"
+      }
+    },
+    {
+      "id": "ghostty_unicode",
+      "group": "ghostty-generator",
+      "columns": 120,
+      "rows": 80,
+      "history": "bounded-10000",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/ghostty_unicode.vt.gz",
+        "sha256": "58958ef47e5cd40c72b9ee24203dab0433ea2571ead0fa97083c5de762386c59",
+        "bytes": 4194209,
+        "gzip_sha256": "15c480a471b1e8b29ca276864b32c0aeea09db3373812767d5d3e77dc15ade8f"
+      },
+      "provenance": {
+        "seed": 42,
+        "arguments": [
+          "--weight-two=1",
+          "--weight-three=1",
+          "--weight-four=0.5",
+          "--grapheme-rate=0.1"
+        ],
+        "source_revision": "7fd93e09ca6cbca7c4c4c0dbf2817ca49a82a2a4",
+        "source": "https://github.com/ghostty-org/ghostty/blob/7fd93e09ca6cbca7c4c4c0dbf2817ca49a82a2a4/src/synthetic/cli/Styled.zig",
+        "transformation": "unmodified upstream generator, fixed 4 MiB capacity trimmed to last complete CR LF line"
+      }
+    },
+    {
+      "id": "kitty_ascii",
+      "group": "kitty",
+      "columns": 120,
+      "rows": 80,
+      "history": "bounded-10000",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/kitty_ascii.vt.gz",
+        "sha256": "cf147540e6293ee3da8832e34fac92548e5b2454db0b6c523e526c955a703651",
+        "bytes": 2097165,
+        "gzip_sha256": "858907c8999a6403e2d23340ca3278d44ee11d6a29c5d849913af522e2cad9ab"
+      },
+      "provenance": {
+        "recorded_duration_seconds": 0.559668292,
+        "provenance": "exact named trial emitted by installed kitten 0.47.2, one repetition; preceding warmup and setup untimed; report/reset trailer excluded",
+        "application_command": [
+          "kitten",
+          "__benchmark__",
+          "--repetitions",
+          "1",
+          "ascii"
+        ],
+        "extraction_start": 2398,
+        "extraction_end": 2099563,
+        "raw_capture_sha256": "48761455ece54915065fbac2470652d8a5674fcbd1e040c8f2182d345712c172"
+      },
+      "setup": {
+        "path": "corpus/kitty_ascii.setup.gz",
+        "sha256": "cdb542d4273ffc46badbe8b6bc59e72a76cf4e086249378ca28e972d6a876c08",
+        "bytes": 2398,
+        "gzip_sha256": "9b69fa3cb287296da33946e46f07fe741ecbbf0171ebed8f54715b7d3c7e0813"
+      }
+    },
+    {
+      "id": "kitty_unicode",
+      "group": "kitty",
+      "columns": 120,
+      "rows": 80,
+      "history": "bounded-10000",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/kitty_unicode.vt.gz",
+        "sha256": "d5c85baa3324d1f35a7ac69f020494d7ec82fd281ceaf72bafa17ae871679c4a",
+        "bytes": 1897472,
+        "gzip_sha256": "61acfff55355d54985a684883d2065c486038065a96786c8ca09e825c25fca67"
+      },
+      "provenance": {
+        "recorded_duration_seconds": 0.5435016249999999,
+        "provenance": "exact named trial emitted by installed kitten 0.47.2, one repetition; preceding warmup and setup untimed; report/reset trailer excluded",
+        "application_command": [
+          "kitten",
+          "__benchmark__",
+          "--repetitions",
+          "1",
+          "unicode"
+        ],
+        "extraction_start": 2395,
+        "extraction_end": 1899867,
+        "raw_capture_sha256": "0623cfa06475036f8a0f46b08ed955d9cd4603a3a8fcbe18562400f197e02385"
+      },
+      "setup": {
+        "path": "corpus/kitty_unicode.setup.gz",
+        "sha256": "c75a1caccc53dd84c8296a9418207c380eef1259a9063c9cab801bfeac1dd0ff",
+        "bytes": 2395,
+        "gzip_sha256": "7bd7183394cd337d50a59f68f42cd7f5d04318a9d44194922091950cbb9f65dd"
+      }
+    },
+    {
+      "id": "kitty_csi",
+      "group": "kitty",
+      "columns": 120,
+      "rows": 80,
+      "history": "bounded-10000",
+      "chunk": 1024,
+      "input": {
+        "path": "corpus/kitty_csi.vt.gz",
+        "sha256": "3c9d1fda8b027a889770888d9452725d63c6b3ecc1e6ff081142c88b5c665562",
+        "bytes": 1048638,
+        "gzip_sha256": "0ccb901ff04f9125d6c30dd543b936e424a1320d163b31ef7998aa50c0652073"
+      },
+      "provenance": {
+        "recorded_duration_seconds": 0.549158458,
+        "provenance": "exact named trial emitted by installed kitten 0.47.2, one repetition; preceding warmup and setup untimed; report/reset trailer excluded",
+        "application_command": [
+          "kitten",
+          "__benchmark__",
+          "--repetitions",
+          "1",
+          "csi"
+        ],
+        "extraction_start": 2406,
+        "extraction_end": 1051044,
+        "raw_capture_sha256": "9246993265239b393fe5a3d322dc9ba0b39ae53f7297f333a96235e1f8110cd3"
+      },
+      "setup": {
+        "path": "corpus/kitty_csi.setup.gz",
+        "sha256": "8f2d3d30337d3c270d753f1c7e99b8f19b9d4c20839611948c324b271819c0e7",
+        "bytes": 2406,
+        "gzip_sha256": "e46d0b706e82d3c319e63361a662aa71f0b9f67dc37b30acebc0789514be0728"
+      }
+    }
+  ]
+}

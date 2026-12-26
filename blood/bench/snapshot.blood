@@ -1,0 +1,164 @@
+/// The viewport in the portable form of the external comparison: text and width of each cell, its colors,
+/// style bits and underline style, hyperlink presence, row wrap flags, cursor, screen, history count and the
+/// colors the engine reports. The encodings match the adapters of the other engines, so the JSON hashes
+/// equal where the terminals agree.
+namespace tsvt_bench
+
+/// Palette entries 0 to 255, then foreground, background and cursor. A cursor color of `std.u64.MAX` means none.
+pub const THEME_LEN: u64 = 259
+
+priv fn rgb_pack(c: tsvt.Rgb) -> u64 { (c.r.to_u64() << 16) | (c.g.to_u64() << 8) | c.b.to_u64() }
+
+priv fn rgb_unpack(packed: u64) -> tsvt.Rgb {
+    tsvt.Rgb { r: ((packed >> 16) & 0xFF).to_u8(), g: ((packed >> 8) & 0xFF).to_u8(), b: (packed & 0xFF).to_u8() }
+}
+
+priv fn push_optional_rgb(mut out: std.bytes.Bytes, c: Option<tsvt.Rgb>) {
+    if c is .Some(value) { rgb_json(mut out, rgb_pack(value)) } else { out.push_str("null") }
+}
+
+priv fn rgb_json(mut out: std.bytes.Bytes, packed: u64) {
+    out.push_str("[")
+    out.push_u64((packed >> 16) & 0xFF)
+    out.push_str(",")
+    out.push_u64((packed >> 8) & 0xFF)
+    out.push_str(",")
+    out.push_u64(packed & 0xFF)
+    out.push_str("]")
+}
+
+/// A style color as the portable form: `[0]` for the default, `[1,index]` for the palette, `[2,r,g,b]` for RGB.
+priv fn color_json(mut out: std.bytes.Bytes, c: u32) {
+    if c == tsvt.COLOR_NONE {
+        out.push_str("[0]")
+    } else if c & tsvt.COLOR_RGB != 0 {
+        out.push_str("[2,")
+        out.push_u64(((c >> 16) & 0xFF).to_u64())
+        out.push_str(",")
+        out.push_u64(((c >> 8) & 0xFF).to_u64())
+        out.push_str(",")
+        out.push_u64((c & 0xFF).to_u64())
+        out.push_str("]")
+    } else {
+        out.push_str("[1,")
+        out.push_u64((c & 0xFF).to_u64())
+        out.push_str("]")
+    }
+}
+
+/// The scalars of a cell: its first codepoint and the others of a cluster. A blank or background-only cell
+/// has the codepoint 0 here, which the comparison reads as a space.
+priv fn text_json(mut out: std.bytes.Bytes, t: tsvt.Terminal, cell: u64) {
+    let tag = cell & tsvt.CELL_TAG
+    out.push_str("[")
+    if tag == tsvt.TAG_CLUSTER {
+        let scalars = t.cluster(cell)
+        for i in 0..scalars.len() {
+            if i != 0 { out.push_str(",") }
+            out.push_u64(scalars[i].to_u64())
+        }
+    } else if tag == 0 {
+        out.push_u64(cell & tsvt.CELL_PAYLOAD)
+    } else {
+        out.push_str("0")
+    }
+    out.push_str("]")
+}
+
+priv fn cell_json(mut out: std.bytes.Bytes, t: tsvt.Terminal, cell: u64) {
+    let width = cell & tsvt.CELL_WIDTH
+    let span: u64 = if width == tsvt.WIDTH_WIDE { 2 } else if width == tsvt.WIDTH_TAIL || width == tsvt.WIDTH_HEAD { 0 } else { 1 }
+    let style = t.style(cell)
+    // A background-only cell keeps its color in the cell, not in the style.
+    let background = match cell & tsvt.CELL_TAG {
+        tsvt.TAG_BG_PALETTE => tsvt.COLOR_PALETTE | (cell & 0xFF).to_u32()
+        tsvt.TAG_BG_RGB => tsvt.COLOR_RGB | (cell & 0xFF_FFFF).to_u32()
+        _ => style.bg
+    }
+    out.push_str("[")
+    text_json(mut out, t, cell)
+    out.push_str(",")
+    out.push_u64(span)
+    out.push_str(",")
+    color_json(mut out, style.fg)
+    out.push_str(",")
+    color_json(mut out, background)
+    out.push_str(",")
+    color_json(mut out, style.underline)
+    out.push_str(",")
+    out.push_u64((style.attrs & 0xFF).to_u64())
+    out.push_str(",")
+    out.push_u64(((style.attrs & tsvt.ATTR_UNDERLINE) >> tsvt.ATTR_UNDERLINE_SHIFT).to_u64())
+    out.push_str(if style.link != 0 { ",true]" } else { ",false]" })
+}
+
+/// Applies the common theme as the embedder's defaults, so that the engine reports the theme colors
+/// like the other engines do. `theme` is empty when no theme was given.
+pub fn theme_apply(mut t: tsvt.Terminal, theme: [u64]) {
+    if theme.len() == 0 { return }
+    for i in 0..256 { t.set_default_color(.Palette(i.to_u8()), rgb_unpack(theme[i])) }
+    t.set_default_color(.Foreground, rgb_unpack(theme[256]))
+    t.set_default_color(.Background, rgb_unpack(theme[257]))
+    if theme[258] != std.u64.MAX { t.set_default_color(.Cursor, rgb_unpack(theme[258])) }
+}
+
+/// The portable JSON of the terminal. A color the engine does not know is `null`.
+pub fn snapshot_json(t: tsvt.Terminal) -> str {
+    let out = std.bytes.Bytes.new()
+    let cols = t.cols()
+    let rows = t.rows()
+    out.push_str("{\"schema\":\"termsplit.vt-portable-viewport.v1\",\"colors\":{\"foreground\":")
+    push_optional_rgb(mut out, t.color(.Foreground))
+    out.push_str(",\"background\":")
+    push_optional_rgb(mut out, t.color(.Background))
+    out.push_str(",\"cursor\":")
+    push_optional_rgb(mut out, t.color(.Cursor))
+    out.push_str(",\"palette\":[")
+    for i in 0..256 {
+        if i != 0 { out.push_str(",") }
+        rgb_json(mut out, rgb_pack(t.palette(i.to_u8())))
+    }
+    out.push_str("]},\"columns\":")
+    out.push_u64(cols)
+    out.push_str(",\"rows\":")
+    out.push_u64(rows)
+    out.push_str(",\"screen\":")
+    out.push_u64(if t.is_alternate() { 1 } else { 0 })
+    out.push_str(",\"history\":")
+    out.push_u64(t.scrollback_rows())
+    let c = t.cursor()
+    out.push_str(",\"cursor\":[")
+    out.push_u64(c.x)
+    out.push_str(",")
+    out.push_u64(c.y)
+    out.push_str(if c.visible { ",true," } else { ",false," })
+    out.push_str(if c.pending_wrap { "true]" } else { "false]" })
+    out.push_str(",\"grid\":[")
+    for y in 0..rows {
+        if y != 0 { out.push_str(",") }
+        let wrap = t.row_flags(y) & tsvt.ROW_WRAP != 0
+        out.push_str(if wrap { "[true,[" } else { "[false,[" })
+        for x in 0..cols {
+            if x != 0 { out.push_str(",") }
+            cell_json(mut out, t, t.cell(x, y))
+        }
+        out.push_str("]]")
+    }
+    out.push_str("]}\n")
+    out.into_str() ?? ""
+}
+
+/// Parses the theme: one decimal value per line, `0xRRGGBB` packed, or `-` for no cursor color.
+pub fn theme_parse(text: str) -> Option<Vec<u64>> {
+    let values = Vec.new<u64>()
+    for line in std.text.split(text, "\n") {
+        if line == "" { continue }
+        if line == "-" {
+            values.push(std.u64.MAX)
+        } else {
+            values.push(std.num.parse_u64(line) ?? return .None)
+        }
+    }
+    if values.len() != THEME_LEN { return .None }
+    .Some(values)
+}

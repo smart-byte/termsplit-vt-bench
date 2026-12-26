@@ -1,0 +1,19 @@
+[package]
+name = "alacritty-vt-benchmark"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+# The harness downloads the pinned archive of Alacritty, checks its hash and unpacks it into this folder.
+[dependencies]
+alacritty_terminal = { path = "../../../target/termsplit-vt/external/sources/alacritty/alacritty_terminal" }
+serde_json = "1"
+
+# The release profile of the upstream Alacritty project at the pinned revision, so that the consumer is built
+# the way its maintainers build it.
+[profile.release]
+lto = "thin"
+debug = 1
+incremental = false

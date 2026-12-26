@@ -1,0 +1,5248 @@
+{
+  "schema": "termsplit.vt-bench-summary.v1",
+  "quick": false,
+  "harness_command": "release",
+  "started": "20261230T092250.788709Z",
+  "finished": "2026-12-30T09:43:47.000314+00:00",
+  "complete": true,
+  "samples": 11,
+  "target_sample_ms": 100,
+  "modes": [
+    "stream",
+    "stream-4k",
+    "stream-64k",
+    "capture"
+  ],
+  "engines": [
+    "tsvt",
+    "ghostty",
+    "alacritty"
+  ],
+  "load_average_before": 2.99560546875,
+  "load_average_after": 1.33642578125,
+  "logical_cpus": 16,
+  "busy_at_start": false,
+  "machine": {
+    "cpu_model": "Apple M3 Max",
+    "total_memory_bytes": 51539607552,
+    "platform": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64",
+    "logical_cpus": 16,
+    "python": "3.15.2"
+  },
+  "platform": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+  "references": {
+    "alacritty": {
+      "revision": "407c3980a89f5e938d0bc3facfa2222fe0af2a79",
+      "url": "https://codeload.github.com/alacritty/alacritty/tar.gz/407c3980a89f5e938d0bc3facfa2222fe0af2a79",
+      "archive_sha256": "c383f85779df799c3d4e51277322819ee209e6160fd0f650cd6c0bf0911e5ac2"
+    },
+    "vtebench": {
+      "revision": "ead80032e57dee2e75f0b51f2ea67528647d9944",
+      "url": "https://codeload.github.com/alacritty/vtebench/tar.gz/ead80032e57dee2e75f0b51f2ea67528647d9944",
+      "archive_sha256": "cadf375d1452ecc3651b77a23d4661a47856a18e579e4f3ecafcffe94f3996c9"
+    },
+    "ghostty": {
+      "revision": "44d45fd828674ec65077366c9aa725a7e4741c71",
+      "zig": "0.17.0",
+      "optimize": "ReleaseFast",
+      "cpu": {
+        "Darwin-arm64": "apple_m1",
+        "default": "baseline"
+      }
+    }
+  },
+  "repository_revision": null,
+  "builds": {
+    "blood_version": "blood 0.0.25 (store vintage #e480e909)",
+    "toolchain_pin": "0.0.25",
+    "engine_tree_sha256": "aee6cf3f5ee6c027a4947cda7ede029fadfc94ba11cec9800a808e5f1261785f",
+    "driver_sha256": "735d5671d419b1af5147d0b9ebbc8e2e8354c197f8eb1e62413553c69925762e",
+    "tsvt_library": {
+      "sha256": "1ce273b91a14bfb750db0106d188062679bf6a24edadd314bdda8fa482dd6c74",
+      "bytes": 1809376
+    },
+    "versions": {
+      "cc": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.3.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+      "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+      "cargo": "cargo 1.98.0 (797e8a9bc 2026-08-05)"
+    },
+    "engines": {
+      "tsvt": {
+        "sha256": "da5d949277a21da70e1f4a37e58b37d8beaf7177ce3ebd14006da49c42791f44",
+        "bytes": 982167
+      },
+      "ghostty": {
+        "sha256": "2656213d133759af6a9be792424e29064c47e2d51d56a8bba20ecc4bc84a4fe5",
+        "bytes": 38744
+      },
+      "alacritty": {
+        "sha256": "1397d4f097fd86ee3ec4ccf9ed147fa45957709d9ec3559e370dabe227c83d50",
+        "bytes": 1103048
+      }
+    },
+    "ghostty_source": {
+      "revision": "44d45fd828674ec65077366c9aa725a7e4741c71",
+      "clean": true,
+      "verified": true
+    },
+    "ghostty_library": {
+      "sha256": "a75466822b725036e363b3b7e9987fb9feefe6240e74113377b070bf2e575fe3",
+      "bytes": 2299608
+    },
+    "alacritty_source": {
+      "revision": "407c3980a89f5e938d0bc3facfa2222fe0af2a79"
+    }
+  },
+  "warnings": [],
+  "cases": [
+    {
+      "id": "alacritty_fish_cc",
+      "group": "alacritty-recording",
+      "bytes": 2465,
+      "checks": 8,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "alacritty_fish_cc",
+          "group": "alacritty-recording",
+          "bytes": 2465,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.0032907536330608537,
+              "mib_per_s": 714.367422198918,
+              "peak_rss_mib": 2.328125
+            },
+            "ghostty": {
+              "ms_per_replay": 0.012708446866485014,
+              "mib_per_s": 184.97989680713894,
+              "peak_rss_mib": 2.875
+            },
+            "alacritty": {
+              "ms_per_replay": 0.011897154178019982,
+              "mib_per_s": 197.59407626107154,
+              "peak_rss_mib": 2.40625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.25873951490199587,
+              "bootstrap_95": [
+                0.2557616603006623,
+                0.26038915140952623
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.2771597375708553,
+              "bootstrap_95": [
+                0.27325694959932323,
+                0.27858195387236945
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 0.933976911464346,
+              "bootstrap_95": [
+                0.9267774674943526,
+                0.9398330036327015
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "alacritty_fish_cc",
+          "group": "alacritty-recording",
+          "bytes": 2465,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.0031757744821092277,
+              "mib_per_s": 740.2311477671709,
+              "peak_rss_mib": 2.328125
+            },
+            "ghostty": {
+              "ms_per_replay": 0.012750470809792844,
+              "mib_per_s": 184.3702264026123,
+              "peak_rss_mib": 2.875
+            },
+            "alacritty": {
+              "ms_per_replay": 0.011831077919020716,
+              "mib_per_s": 198.69763397991278,
+              "peak_rss_mib": 2.40625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.24899760059062384,
+              "bootstrap_95": [
+                0.24835272155992977,
+                0.2530690678113985
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.272113301552787,
+              "bootstrap_95": [
+                0.26517471333688025,
+                0.2740445887568034
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 0.9245699911380253,
+              "bootstrap_95": [
+                0.9090810222080544,
+                0.9307308172295126
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "alacritty_fish_cc",
+          "group": "alacritty-recording",
+          "bytes": 2465,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.0032068781869688387,
+              "mib_per_s": 733.0516012407081,
+              "peak_rss_mib": 2.328125
+            },
+            "ghostty": {
+              "ms_per_replay": 0.012776203966005666,
+              "mib_per_s": 183.9988776162564,
+              "peak_rss_mib": 2.875
+            },
+            "alacritty": {
+              "ms_per_replay": 0.012040221616910003,
+              "mib_per_s": 195.24617276477645,
+              "peak_rss_mib": 2.40625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.25003908701854494,
+              "bootstrap_95": [
+                0.24786368242953088,
+                0.25196141906873615
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.2663471063078198,
+              "bootstrap_95": [
+                0.2633198204896446,
+                0.27038837620012773
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 0.934354987326163,
+              "bootstrap_95": [
+                0.9203570748053485,
+                0.945989206175707
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "alacritty_fish_cc",
+          "group": "alacritty-recording",
+          "bytes": 2465,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.004376573470744681,
+              "mib_per_s": 537.1341771491872,
+              "peak_rss_mib": 2.390625
+            },
+            "ghostty": {
+              "ms_per_replay": 0.015451130319148937,
+              "mib_per_s": 152.1446742979054,
+              "peak_rss_mib": 2.9375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.284310425513476,
+              "bootstrap_95": [
+                0.28316327995822815,
+                0.28741761239633346
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "alacritty_tmux_git_log",
+      "group": "alacritty-recording",
+      "bytes": 12913,
+      "checks": 9,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "alacritty_tmux_git_log",
+          "group": "alacritty-recording",
+          "bytes": 12913,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.014743346128391793,
+              "mib_per_s": 835.2782564087578,
+              "peak_rss_mib": 2.40625
+            },
+            "ghostty": {
+              "ms_per_replay": 0.05871409662475182,
+              "mib_per_s": 209.74173419475582,
+              "peak_rss_mib": 2.96875
+            },
+            "alacritty": {
+              "ms_per_replay": 0.07809155724685639,
+              "mib_per_s": 157.6968994077736,
+              "peak_rss_mib": 2.34375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.25148814267388664,
+              "bootstrap_95": [
+                0.2498059611114849,
+                0.2524657619171072
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.18835847840448627,
+              "bootstrap_95": [
+                0.187862037306898,
+                0.1896649589506727
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.3315497911927479,
+              "bootstrap_95": [
+                1.3211521539461009,
+                1.3383360692027382
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "alacritty_tmux_git_log",
+          "group": "alacritty-recording",
+          "bytes": 12913,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.014731086776859503,
+              "mib_per_s": 835.9733829752972,
+              "peak_rss_mib": 2.40625
+            },
+            "ghostty": {
+              "ms_per_replay": 0.05852376033057852,
+              "mib_per_s": 210.42387533187022,
+              "peak_rss_mib": 2.96875
+            },
+            "alacritty": {
+              "ms_per_replay": 0.07807211880165289,
+              "mib_per_s": 157.73616288089246,
+              "peak_rss_mib": 2.34375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.2522933608005754,
+              "bootstrap_95": [
+                0.24873172955533734,
+                0.2527851839306884
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.1891190441225515,
+              "bootstrap_95": [
+                0.18786667288400805,
+                0.18963202603842988
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.3314459952474758,
+              "bootstrap_95": [
+                1.3189227272727273,
+                1.334791424688002
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "alacritty_tmux_git_log",
+          "group": "alacritty-recording",
+          "bytes": 12913,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.015033972929936306,
+              "mib_per_s": 819.1312107016066,
+              "peak_rss_mib": 2.4375
+            },
+            "ghostty": {
+              "ms_per_replay": 0.05874416135881104,
+              "mib_per_s": 209.6343902593957,
+              "peak_rss_mib": 2.96875
+            },
+            "alacritty": {
+              "ms_per_replay": 0.07792382059447983,
+              "mib_per_s": 158.03635337441722,
+              "peak_rss_mib": 2.34375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.2553243786068069,
+              "bootstrap_95": [
+                0.2528559256390395,
+                0.2574043730745113
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.1923775569246265,
+              "bootstrap_95": [
+                0.19095750263793493,
+                0.19362439698375375
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.3277779383298345,
+              "bootstrap_95": [
+                1.3241476357096433,
+                1.3329359474756621
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "alacritty_tmux_git_log",
+          "group": "alacritty-recording",
+          "bytes": 12913,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.017475186149936466,
+              "mib_per_s": 704.7018751098499,
+              "peak_rss_mib": 2.484375
+            },
+            "ghostty": {
+              "ms_per_replay": 0.061743964421855146,
+              "mib_per_s": 199.4493966019926,
+              "peak_rss_mib": 3.0625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.28332265130868517,
+              "bootstrap_95": [
+                0.27984115861501263,
+                0.285293994724047
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "alacritty_tmux_htop",
+      "group": "alacritty-recording",
+      "bytes": 51126,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "alacritty_tmux_htop",
+          "group": "alacritty-recording",
+          "bytes": 51126,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.03904972393247269,
+              "mib_per_s": 1248.6017362094713,
+              "peak_rss_mib": 2.5
+            },
+            "ghostty": {
+              "ms_per_replay": 0.15999702085402187,
+              "mib_per_s": 304.74038104166556,
+              "peak_rss_mib": 3.09375
+            },
+            "alacritty": {
+              "ms_per_replay": 0.24156765143992057,
+              "mib_per_s": 201.83808887471116,
+              "peak_rss_mib": 2.40625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.24386688563676215,
+              "bootstrap_95": [
+                0.24255454110987668,
+                0.24861404665059758
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.16139412789481763,
+              "bootstrap_95": [
+                0.16071513230194664,
+                0.16247896310187127
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.5127218810731604,
+              "bootstrap_95": [
+                1.5059210498570463,
+                1.5254193578729542
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "alacritty_tmux_htop",
+          "group": "alacritty-recording",
+          "bytes": 51126,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.03807901394052045,
+              "mib_per_s": 1280.431084080733,
+              "peak_rss_mib": 2.5
+            },
+            "ghostty": {
+              "ms_per_replay": 0.1597667286245353,
+              "mib_per_s": 305.17964234700025,
+              "peak_rss_mib": 3.09375
+            },
+            "alacritty": {
+              "ms_per_replay": 0.2425079721189591,
+              "mib_per_s": 201.0554650000065,
+              "peak_rss_mib": 2.390625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.23962609030946386,
+              "bootstrap_95": [
+                0.23682568102891646,
+                0.24041432346166886
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.1568993812332417,
+              "bootstrap_95": [
+                0.15581574666247988,
+                0.15796528527981854
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.517887824372197,
+              "bootstrap_95": [
+                1.5128854054054055,
+                1.5260531561656008
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "alacritty_tmux_htop",
+          "group": "alacritty-recording",
+          "bytes": 51126,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.03789434254143646,
+              "mib_per_s": 1286.6710392790385,
+              "peak_rss_mib": 2.5
+            },
+            "ghostty": {
+              "ms_per_replay": 0.15978729281767956,
+              "mib_per_s": 305.14036655104525,
+              "peak_rss_mib": 3.09375
+            },
+            "alacritty": {
+              "ms_per_replay": 0.24191116390423573,
+              "mib_per_s": 201.55147994694187,
+              "peak_rss_mib": 2.390625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.23901079628358698,
+              "bootstrap_95": [
+                0.23598525002306486,
+                0.24024840815901638
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.15671005476418684,
+              "bootstrap_95": [
+                0.15558142716313178,
+                0.15903232529398278
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.5148740889380938,
+              "bootstrap_95": [
+                1.5093389212911505,
+                1.5256929867497424
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "alacritty_tmux_htop",
+          "group": "alacritty-recording",
+          "bytes": 51126,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.045999328375286044,
+              "mib_per_s": 1059.9622825532774,
+              "peak_rss_mib": 2.609375
+            },
+            "ghostty": {
+              "ms_per_replay": 0.1662070938215103,
+              "mib_per_s": 293.354224416839,
+              "peak_rss_mib": 3.171875
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.2759150404290372,
+              "bootstrap_95": [
+                0.2736404808290716,
+                0.2787702767357524
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "alacritty_vim_24bitcolors_bce",
+      "group": "alacritty-recording",
+      "bytes": 350752,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "alacritty_vim_24bitcolors_bce",
+          "group": "alacritty-recording",
+          "bytes": 350752,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.27460840530303027,
+              "mib_per_s": 1218.1097423401914,
+              "peak_rss_mib": 3.03125
+            },
+            "ghostty": {
+              "ms_per_replay": 1.179371212121212,
+              "mib_per_s": 283.6284033306943,
+              "peak_rss_mib": 4.609375
+            },
+            "alacritty": {
+              "ms_per_replay": 1.4662902575757575,
+              "mib_per_s": 228.12889337556177,
+              "peak_rss_mib": 3.546875
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.23310113636728522,
+              "bootstrap_95": [
+                0.2314004458179566,
+                0.23396413407247058
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.18818277143172188,
+              "bootstrap_95": [
+                0.18474490145352013,
+                0.18954997437241314
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.2416458294944053,
+              "bootstrap_95": [
+                1.2317590342428244,
+                1.2453841043441405
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "alacritty_vim_24bitcolors_bce",
+          "group": "alacritty-recording",
+          "bytes": 350752,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.2635042518796992,
+              "mib_per_s": 1269.4412763435778,
+              "peak_rss_mib": 3.03125
+            },
+            "ghostty": {
+              "ms_per_replay": 1.1740263157894737,
+              "mib_per_s": 284.91965582831796,
+              "peak_rss_mib": 4.625
+            },
+            "alacritty": {
+              "ms_per_replay": 1.4558809586466164,
+              "mib_per_s": 229.75997580123473,
+              "peak_rss_mib": 3.53125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.22440761744194956,
+              "bootstrap_95": [
+                0.22261173633697595,
+                0.22507122489740608
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.18071800827176263,
+              "bootstrap_95": [
+                0.17878699357693362,
+                0.18230151998120747
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.2382577029121773,
+              "bootstrap_95": [
+                1.2351398673398037,
+                1.2451226562025284
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "alacritty_vim_24bitcolors_bce",
+          "group": "alacritty-recording",
+          "bytes": 350752,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.2574142302631579,
+              "mib_per_s": 1299.474288916188,
+              "peak_rss_mib": 3.03125
+            },
+            "ghostty": {
+              "ms_per_replay": 1.1736842105263157,
+              "mib_per_s": 285.0027041584922,
+              "peak_rss_mib": 4.625
+            },
+            "alacritty": {
+              "ms_per_replay": 1.460802365131579,
+              "mib_per_s": 228.98592021241376,
+              "peak_rss_mib": 3.546875
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.21924689129787964,
+              "bootstrap_95": [
+                0.2179651817286603,
+                0.22034544621962765
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.1772378583003149,
+              "bootstrap_95": [
+                0.17424521405755314,
+                0.17816150038296433
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.2485044225926976,
+              "bootstrap_95": [
+                1.2331772448802936,
+                1.2582663603343645
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "alacritty_vim_24bitcolors_bce",
+          "group": "alacritty-recording",
+          "bytes": 350752,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.47934747272727274,
+              "mib_per_s": 697.8302648075968,
+              "peak_rss_mib": 3.453125
+            },
+            "ghostty": {
+              "ms_per_replay": 1.2949636363636365,
+              "mib_per_s": 258.31086250995986,
+              "peak_rss_mib": 4.734375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.370092712170661,
+              "bootstrap_95": [
+                0.3688467923433603,
+                0.37311983650471087
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "alacritty_vim_large_window_scroll",
+      "group": "alacritty-recording",
+      "bytes": 303187,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "alacritty_vim_large_window_scroll",
+          "group": "alacritty-recording",
+          "bytes": 303187,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.25834878892733565,
+              "mib_per_s": 1119.1910601508064,
+              "peak_rss_mib": 2.796875
+            },
+            "ghostty": {
+              "ms_per_replay": 0.9947335640138408,
+              "mib_per_s": 290.6724628869953,
+              "peak_rss_mib": 3.84375
+            },
+            "alacritty": {
+              "ms_per_replay": 1.302575079584775,
+              "mib_per_s": 221.97695894844856,
+              "peak_rss_mib": 2.984375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.25869799023599266,
+              "bootstrap_95": [
+                0.25741719734331076,
+                0.2628865771461414
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.19732195923364254,
+              "bootstrap_95": [
+                0.19656159477957458,
+                0.20187112282684164
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.3041300320614575,
+              "bootstrap_95": [
+                1.297115907182658,
+                1.3176683697182976
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "alacritty_vim_large_window_scroll",
+          "group": "alacritty-recording",
+          "bytes": 303187,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.2482259113149847,
+              "mib_per_s": 1164.8326858244754,
+              "peak_rss_mib": 2.796875
+            },
+            "ghostty": {
+              "ms_per_replay": 0.9974128440366973,
+              "mib_per_s": 289.8916498789577,
+              "peak_rss_mib": 3.84375
+            },
+            "alacritty": {
+              "ms_per_replay": 1.2983589418960244,
+              "mib_per_s": 222.69778074314434,
+              "peak_rss_mib": 3.0
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.24932294253634785,
+              "bootstrap_95": [
+                0.24682727935591675,
+                0.25164730620035713
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.19080098472737392,
+              "bootstrap_95": [
+                0.1902789838457024,
+                0.19372109739848495
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.302212709229629,
+              "bootstrap_95": [
+                1.289878092055294,
+                1.3115244196746887
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "alacritty_vim_large_window_scroll",
+          "group": "alacritty-recording",
+          "bytes": 303187,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.24268255747126435,
+              "mib_per_s": 1191.4397885908982,
+              "peak_rss_mib": 2.796875
+            },
+            "ghostty": {
+              "ms_per_replay": 0.9949454022988505,
+              "mib_per_s": 290.6105745101102,
+              "peak_rss_mib": 3.828125
+            },
+            "alacritty": {
+              "ms_per_replay": 1.2946824971264368,
+              "mib_per_s": 223.33016443028703,
+              "peak_rss_mib": 2.984375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.2431583887356739,
+              "bootstrap_95": [
+                0.24195884753598582,
+                0.24647203386622957
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.18744561543845784,
+              "bootstrap_95": [
+                0.18549918915885957,
+                0.18818861085597072
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.3069373655264376,
+              "bootstrap_95": [
+                1.2920993870440654,
+                1.317099989501496
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "alacritty_vim_large_window_scroll",
+          "group": "alacritty-recording",
+          "bytes": 303187,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.40382704999999997,
+              "mib_per_s": 716.0036826860949,
+              "peak_rss_mib": 3.140625
+            },
+            "ghostty": {
+              "ms_per_replay": 1.086815,
+              "mib_per_s": 266.04496162480433,
+              "peak_rss_mib": 3.90625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.3705115840541901,
+              "bootstrap_95": [
+                0.36890689767807766,
+                0.3730028915174481
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "alacritty_vim_simple_edit",
+      "group": "alacritty-recording",
+      "bytes": 5061,
+      "checks": 9,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "alacritty_vim_simple_edit",
+          "group": "alacritty-recording",
+          "bytes": 5061,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.0052338326834455865,
+              "mib_per_s": 922.1818898793252,
+              "peak_rss_mib": 2.375
+            },
+            "ghostty": {
+              "ms_per_replay": 0.02908259482453031,
+              "mib_per_s": 165.95994079802614,
+              "peak_rss_mib": 2.90625
+            },
+            "alacritty": {
+              "ms_per_replay": 0.0222243342786246,
+              "mib_per_s": 217.1739164297133,
+              "peak_rss_mib": 2.40625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.17952949942589108,
+              "bootstrap_95": [
+                0.1778478082059222,
+                0.1806691221458114
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.23646995877026683,
+              "bootstrap_95": [
+                0.233913171824911,
+                0.23748635751196465
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 0.7605598129928468,
+              "bootstrap_95": [
+                0.7526086460796197,
+                0.7675048738181907
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "alacritty_vim_simple_edit",
+          "group": "alacritty-recording",
+          "bytes": 5061,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.005133729152067275,
+              "mib_per_s": 940.1636845972786,
+              "peak_rss_mib": 2.375
+            },
+            "ghostty": {
+              "ms_per_replay": 0.029369306236860546,
+              "mib_per_s": 164.33979326601786,
+              "peak_rss_mib": 2.890625
+            },
+            "alacritty": {
+              "ms_per_replay": 0.022155403994393832,
+              "mib_per_s": 217.84959175437885,
+              "peak_rss_mib": 2.40625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.1757009531135443,
+              "bootstrap_95": [
+                0.1736289591680977,
+                0.1769581798926517
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.23211413319958363,
+              "bootstrap_95": [
+                0.2296522243962501,
+                0.23419101923391877
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 0.7556147134570487,
+              "bootstrap_95": [
+                0.7516792569291946,
+                0.7599514789485703
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "alacritty_vim_simple_edit",
+          "group": "alacritty-recording",
+          "bytes": 5061,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.005144841556636553,
+              "mib_per_s": 938.1330138546369,
+              "peak_rss_mib": 2.375
+            },
+            "ghostty": {
+              "ms_per_replay": 0.02891973592772759,
+              "mib_per_s": 166.89452930669563,
+              "peak_rss_mib": 2.90625
+            },
+            "alacritty": {
+              "ms_per_replay": 0.022157898888116746,
+              "mib_per_s": 217.8250627328434,
+              "peak_rss_mib": 2.40625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.17764344837994406,
+              "bootstrap_95": [
+                0.17569551456946414,
+                0.17947685868434424
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.23230747076784,
+              "bootstrap_95": [
+                0.2299008689446388,
+                0.23435209715418964
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 0.7668805132702959,
+              "bootstrap_95": [
+                0.7535839081557152,
+                0.77019766710227
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "alacritty_vim_simple_edit",
+          "group": "alacritty-recording",
+          "bytes": 5061,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.0075571901528013585,
+              "mib_per_s": 638.6693490229155,
+              "peak_rss_mib": 2.453125
+            },
+            "ghostty": {
+              "ms_per_replay": 0.031907470288624784,
+              "mib_per_s": 151.26695008011103,
+              "peak_rss_mib": 2.9375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.2356044496948218,
+              "bootstrap_95": [
+                0.2340240568905808,
+                0.23795737744184808
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "alacritty_zsh_tab_completion",
+      "group": "alacritty-recording",
+      "bytes": 433,
+      "checks": 5,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "alacritty_zsh_tab_completion",
+          "group": "alacritty-recording",
+          "bytes": 433,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.0006887860107421875,
+              "mib_per_s": 599.5199852548544,
+              "peak_rss_mib": 2.296875
+            },
+            "ghostty": {
+              "ms_per_replay": 0.0041630859375,
+              "mib_per_s": 99.19107729298615,
+              "peak_rss_mib": 2.78125
+            },
+            "alacritty": {
+              "ms_per_replay": 0.002679725341796875,
+              "mib_per_s": 154.09824751928159,
+              "peak_rss_mib": 2.3125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.16397402146555964,
+              "bootstrap_95": [
+                0.16241352920478536,
+                0.16762044033543722
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.2580753529618794,
+              "bootstrap_95": [
+                0.2517380029123513,
+                0.2595722272507996
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 0.6451688951442646,
+              "bootstrap_95": [
+                0.6341866440814217,
+                0.6494091030313806
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "alacritty_zsh_tab_completion",
+          "group": "alacritty-recording",
+          "bytes": 433,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.0006786204833984375,
+              "mib_per_s": 608.5006113224803,
+              "peak_rss_mib": 2.296875
+            },
+            "ghostty": {
+              "ms_per_replay": 0.0041845703125,
+              "mib_per_s": 98.68181155192532,
+              "peak_rss_mib": 2.78125
+            },
+            "alacritty": {
+              "ms_per_replay": 0.002701190673828125,
+              "mib_per_s": 152.87368752043213,
+              "peak_rss_mib": 2.3125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.16229517720558184,
+              "bootstrap_95": [
+                0.16185603850641775,
+                0.16732985100686765
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.2507802503543676,
+              "bootstrap_95": [
+                0.24907111376418142,
+                0.25457808627319384
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 0.6474258178084201,
+              "bootstrap_95": [
+                0.6441530392213999,
+                0.6581349766627771
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "alacritty_zsh_tab_completion",
+          "group": "alacritty-recording",
+          "bytes": 433,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.0006862222900390625,
+              "mib_per_s": 601.7597868766402,
+              "peak_rss_mib": 2.296875
+            },
+            "ghostty": {
+              "ms_per_replay": 0.004142822265625,
+              "mib_per_s": 99.67624786375154,
+              "peak_rss_mib": 2.78125
+            },
+            "alacritty": {
+              "ms_per_replay": 0.0026865303955078126,
+              "mib_per_s": 153.70791251585726,
+              "peak_rss_mib": 2.3125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.16572394216268962,
+              "bootstrap_95": [
+                0.1642474434640332,
+                0.1667595904110816
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.25428638992965225,
+              "bootstrap_95": [
+                0.25281834101755074,
+                0.2615230032723447
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 0.6375713694050824,
+              "bootstrap_95": [
+                0.636549343437265,
+                0.6615085828581664
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "alacritty_zsh_tab_completion",
+          "group": "alacritty-recording",
+          "bytes": 433,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.00128896025,
+              "mib_per_s": 320.36750474183066,
+              "peak_rss_mib": 2.328125
+            },
+            "ghostty": {
+              "ms_per_replay": 0.005769,
+              "mib_per_s": 71.57929953265838,
+              "peak_rss_mib": 2.84375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.22424499826026445,
+              "bootstrap_95": [
+                0.2205701463331632,
+                0.2265716682117159
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vtebench_cursor_motion",
+      "group": "vtebench",
+      "bytes": 2243280,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "vtebench_cursor_motion",
+          "group": "vtebench",
+          "bytes": 2243280,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.6286062258064515,
+              "mib_per_s": 1313.613129194841,
+              "peak_rss_mib": 4.359375
+            },
+            "ghostty": {
+              "ms_per_replay": 5.548741935483871,
+              "mib_per_s": 385.55740118796,
+              "peak_rss_mib": 5.203125
+            },
+            "alacritty": {
+              "ms_per_replay": 7.937995967741935,
+              "mib_per_s": 269.5086428868999,
+              "peak_rss_mib": 4.8125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.29303042952399283,
+              "bootstrap_95": [
+                0.2923042670217693,
+                0.29504496124935126
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.20514017564561626,
+              "bootstrap_95": [
+                0.20417849725752632,
+                0.20678671532669834
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.426808104104828,
+              "bootstrap_95": [
+                1.4190605735573125,
+                1.4461154404561993
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "vtebench_cursor_motion",
+          "group": "vtebench",
+          "bytes": 2243280,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.5541955538461538,
+              "mib_per_s": 1376.5053665309756,
+              "peak_rss_mib": 4.359375
+            },
+            "ghostty": {
+              "ms_per_replay": 5.504292307692308,
+              "mib_per_s": 388.6709500362174,
+              "peak_rss_mib": 5.21875
+            },
+            "alacritty": {
+              "ms_per_replay": 7.8758019692307695,
+              "mib_per_s": 271.6369112461018,
+              "peak_rss_mib": 4.8125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.28204807157491074,
+              "bootstrap_95": [
+                0.2807996537860174,
+                0.2840194122715192
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.19705270239120917,
+              "bootstrap_95": [
+                0.19654588124629574,
+                0.1983922415483697
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.4285076053744088,
+              "bootstrap_95": [
+                1.4257756086665176,
+                1.444339426093453
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "vtebench_cursor_motion",
+          "group": "vtebench",
+          "bytes": 2243280,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.5292307384615385,
+              "mib_per_s": 1398.976927876878,
+              "peak_rss_mib": 4.359375
+            },
+            "ghostty": {
+              "ms_per_replay": 5.536215384615385,
+              "mib_per_s": 386.4297849489176,
+              "peak_rss_mib": 5.21875
+            },
+            "alacritty": {
+              "ms_per_replay": 7.908446138461539,
+              "mib_per_s": 270.5156592144396,
+              "peak_rss_mib": 4.8125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.276196577543095,
+              "bootstrap_95": [
+                0.2739279791248673,
+                0.2768972659324465
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.192998389634059,
+              "bootstrap_95": [
+                0.19064720725340598,
+                0.19384260439766107
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.4278926008844666,
+              "bootstrap_95": [
+                1.418207519808219,
+                1.4347128308037533
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "vtebench_cursor_motion",
+          "group": "vtebench",
+          "bytes": 2243280,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.844315392857143,
+              "mib_per_s": 1159.9743345380857,
+              "peak_rss_mib": 4.59375
+            },
+            "ghostty": {
+              "ms_per_replay": 5.758732142857142,
+              "mib_per_s": 371.4981817936038,
+              "peak_rss_mib": 5.203125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.3211981711004096,
+              "bootstrap_95": [
+                0.3186464757709251,
+                0.32141129278205505
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vtebench_dense_cells",
+      "group": "vtebench",
+      "bytes": 6739278,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": false,
+        "alacritty/ghostty": false
+      },
+      "modes": {
+        "stream": {
+          "id": "vtebench_dense_cells",
+          "group": "vtebench",
+          "bytes": 6739278,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 4.93040005,
+              "mib_per_s": 1303.5608215446289,
+              "peak_rss_mib": 9.015625
+            },
+            "ghostty": {
+              "ms_per_replay": 15.36105,
+              "mib_per_s": 418.4008475801901,
+              "peak_rss_mib": 11.203125
+            },
+            "alacritty": {
+              "ms_per_replay": 23.1695877,
+              "mib_per_s": 277.39277983447585,
+              "peak_rss_mib": 9.078125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.3230661188843405,
+              "bootstrap_95": [
+                0.31909521159035353,
+                0.32403043369151097
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.2137400804036873,
+              "bootstrap_95": [
+                0.2103583967689883,
+                0.21570001028721383
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.5074481268058044,
+              "bootstrap_95": [
+                1.504626277942277,
+                1.5254493899757828
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "vtebench_dense_cells",
+          "group": "vtebench",
+          "bytes": 6739278,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 4.714227272727272,
+              "mib_per_s": 1363.336124438373,
+              "peak_rss_mib": 9.015625
+            },
+            "ghostty": {
+              "ms_per_replay": 15.173181818181819,
+              "mib_per_s": 423.5813171381233,
+              "peak_rss_mib": 11.203125
+            },
+            "alacritty": {
+              "ms_per_replay": 23.218024681818182,
+              "mib_per_s": 276.8140885281539,
+              "peak_rss_mib": 9.09375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.31098237976348875,
+              "bootstrap_95": [
+                0.3090831452062013,
+                0.31186529208797864
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.20303100208946157,
+              "bootstrap_95": [
+                0.20202515905769775,
+                0.2044805769386479
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.527337197550503,
+              "bootstrap_95": [
+                1.5103983949925206,
+                1.5340424739978087
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "vtebench_dense_cells",
+          "group": "vtebench",
+          "bytes": 6739278,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 4.587463739130435,
+              "mib_per_s": 1401.0086412018045,
+              "peak_rss_mib": 9.015625
+            },
+            "ghostty": {
+              "ms_per_replay": 15.201217391304347,
+              "mib_per_s": 422.8001070097322,
+              "peak_rss_mib": 11.203125
+            },
+            "alacritty": {
+              "ms_per_replay": 23.06463956521739,
+              "mib_per_s": 278.65496538753746,
+              "peak_rss_mib": 9.078125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.30162486455496634,
+              "bootstrap_95": [
+                0.2977407654342612,
+                0.3024362128834848
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.19893348784187667,
+              "bootstrap_95": [
+                0.19726870102906494,
+                0.20018260896316523
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.514485099290415,
+              "bootstrap_95": [
+                1.506491603171026,
+                1.5202782214239134
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "capture": {
+          "id": "vtebench_dense_cells",
+          "group": "vtebench",
+          "bytes": 6739278,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 6.3076926875,
+              "mib_per_s": 1018.9266754320898,
+              "peak_rss_mib": 9.875
+            },
+            "ghostty": {
+              "ms_per_replay": 15.992,
+              "mib_per_s": 401.89321784152577,
+              "peak_rss_mib": 11.359375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.394606688421448,
+              "bootstrap_95": [
+                0.3930679654758752,
+                0.39699586702394385
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vtebench_light_cells",
+      "group": "vtebench",
+      "bytes": 1248390,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "vtebench_light_cells",
+          "group": "vtebench",
+          "bytes": 1248390,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.12950524342105263,
+              "mib_per_s": 9193.121825867778,
+              "peak_rss_mib": 3.390625
+            },
+            "ghostty": {
+              "ms_per_replay": 0.5117894736842105,
+              "mib_per_s": 2326.2641009162458,
+              "peak_rss_mib": 4.375
+            },
+            "alacritty": {
+              "ms_per_replay": 4.6967414802631575,
+              "mib_per_s": 253.48584435856407,
+              "peak_rss_mib": 3.859375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.25338723244558325,
+              "bootstrap_95": [
+                0.2519670024091445,
+                0.25424703470682275
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.02762256446278464,
+              "bootstrap_95": [
+                0.027369444144811062,
+                0.027804154037522066
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 9.15794578143421,
+              "bootstrap_95": [
+                9.075656046398732,
+                9.24067638060469
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "vtebench_light_cells",
+          "group": "vtebench",
+          "bytes": 1248390,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.10362276335877862,
+              "mib_per_s": 11489.343087061554,
+              "peak_rss_mib": 3.390625
+            },
+            "ghostty": {
+              "ms_per_replay": 0.49956488549618316,
+              "mib_per_s": 2383.188879810678,
+              "peak_rss_mib": 4.375
+            },
+            "alacritty": {
+              "ms_per_replay": 4.697983786259543,
+              "mib_per_s": 253.41881411776873,
+              "peak_rss_mib": 3.859375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.20724535298965296,
+              "bootstrap_95": [
+                0.20618860105211648,
+                0.2122008892228693
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.02205685844677667,
+              "bootstrap_95": [
+                0.02189656338481502,
+                0.022225191497750593
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 9.416918567817003,
+              "bootstrap_95": [
+                9.345743120937861,
+                9.559428282923164
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "vtebench_light_cells",
+          "group": "vtebench",
+          "bytes": 1248390,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.09499073381294963,
+              "mib_per_s": 12533.406492077182,
+              "peak_rss_mib": 3.390625
+            },
+            "ghostty": {
+              "ms_per_replay": 0.493978417266187,
+              "mib_per_s": 2410.1406827595265,
+              "peak_rss_mib": 4.375
+            },
+            "alacritty": {
+              "ms_per_replay": 4.6939475755395685,
+              "mib_per_s": 253.63672275814542,
+              "peak_rss_mib": 3.859375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.19275186053624221,
+              "bootstrap_95": [
+                0.19063153487431964,
+                0.19557867330443615
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.020256504937121417,
+              "bootstrap_95": [
+                0.020112022731759962,
+                0.020329920117268956
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 9.503574430027124,
+              "bootstrap_95": [
+                9.333888709494675,
+                9.660473400553753
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "vtebench_light_cells",
+          "group": "vtebench",
+          "bytes": 1248390,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.2691232369668246,
+              "mib_per_s": 4423.837544749661,
+              "peak_rss_mib": 3.640625
+            },
+            "ghostty": {
+              "ms_per_replay": 0.6622227488151659,
+              "mib_per_s": 1797.8202681628156,
+              "peak_rss_mib": 4.375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.4056184900772209,
+              "bootstrap_95": [
+                0.4032265361146587,
+                0.4105335670908039
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vtebench_medium_cells",
+      "group": "vtebench",
+      "bytes": 1072566,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": false,
+        "alacritty/ghostty": false
+      },
+      "modes": {
+        "stream": {
+          "id": "vtebench_medium_cells",
+          "group": "vtebench",
+          "bytes": 1072566,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.0747479166666667,
+              "mib_per_s": 951.7381992449417,
+              "peak_rss_mib": 3.765625
+            },
+            "ghostty": {
+              "ms_per_replay": 3.8316666666666666,
+              "mib_per_s": 266.95397481963965,
+              "peak_rss_mib": 4.546875
+            },
+            "alacritty": {
+              "ms_per_replay": 5.125448,
+              "mib_per_s": 199.56863221528852,
+              "peak_rss_mib": 3.75
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.2818439905816799,
+              "bootstrap_95": [
+                0.27906814816646625,
+                0.28396147534012267
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.20968858071853752,
+              "bootstrap_95": [
+                0.20887667923589853,
+                0.21253612752443873
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.3335268688249549,
+              "bootstrap_95": [
+                1.3295476550496306,
+                1.3513536498626033
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "vtebench_medium_cells",
+          "group": "vtebench",
+          "bytes": 1072566,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.026512,
+              "mib_per_s": 996.4604864342413,
+              "peak_rss_mib": 3.765625
+            },
+            "ghostty": {
+              "ms_per_replay": 3.8177444444444446,
+              "mib_per_s": 267.92747962453905,
+              "peak_rss_mib": 4.546875
+            },
+            "alacritty": {
+              "ms_per_replay": 5.100248555555556,
+              "mib_per_s": 200.55466624982293,
+              "peak_rss_mib": 3.765625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.26902295777085494,
+              "bootstrap_95": [
+                0.26757478162144627,
+                0.2705558567438804
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.20091595100256224,
+              "bootstrap_95": [
+                0.20069165972023875,
+                0.20184226560922733
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.3322871062651436,
+              "bootstrap_95": [
+                1.3282479067046569,
+                1.346612130066418
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "vtebench_medium_cells",
+          "group": "vtebench",
+          "bytes": 1072566,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.0127686276595744,
+              "mib_per_s": 1009.9825556547647,
+              "peak_rss_mib": 3.765625
+            },
+            "ghostty": {
+              "ms_per_replay": 3.8145957446808514,
+              "mib_per_s": 268.14863626818345,
+              "peak_rss_mib": 4.546875
+            },
+            "alacritty": {
+              "ms_per_replay": 5.09914979787234,
+              "mib_per_s": 200.5978814894573,
+              "peak_rss_mib": 3.765625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.2663997337555876,
+              "bootstrap_95": [
+                0.26349680163453454,
+                0.2688709343782584
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.19899608103941666,
+              "bootstrap_95": [
+                0.19845774535236693,
+                0.19972090888342442
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.3384286144393585,
+              "bootstrap_95": [
+                1.3330143848376337,
+                1.3462332806386152
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "capture": {
+          "id": "vtebench_medium_cells",
+          "group": "vtebench",
+          "bytes": 1072566,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.3732467846153846,
+              "mib_per_s": 744.861490527408,
+              "peak_rss_mib": 3.984375
+            },
+            "ghostty": {
+              "ms_per_replay": 4.187830769230769,
+              "mib_per_s": 244.25023436142118,
+              "peak_rss_mib": 4.6875
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.32812151324901084,
+              "bootstrap_95": [
+                0.326212550324723,
+                0.33113853419301226
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vtebench_scrolling",
+      "group": "vtebench",
+      "bytes": 1572864,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "vtebench_scrolling",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.0296934871794872,
+              "mib_per_s": 1456.7441852125971,
+              "peak_rss_mib": 4.34375
+            },
+            "ghostty": {
+              "ms_per_replay": 12.78148717948718,
+              "mib_per_s": 117.35723542463258,
+              "peak_rss_mib": 15.015625
+            },
+            "alacritty": {
+              "ms_per_replay": 22.95254153846154,
+              "mib_per_s": 65.35223985920915,
+              "peak_rss_mib": 36.265625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.08055291757767838,
+              "bootstrap_95": [
+                0.08023388742899215,
+                0.08080190648090699
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.04497607057916786,
+              "bootstrap_95": [
+                0.04349808399674863,
+                0.04893655696577112
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.7367765263531099,
+              "bootstrap_95": [
+                1.656817169020536,
+                1.846786783682992
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "vtebench_scrolling",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 2.0421896842105265,
+              "mib_per_s": 734.505717856406,
+              "peak_rss_mib": 4.390625
+            },
+            "ghostty": {
+              "ms_per_replay": 12.766552631578946,
+              "mib_per_s": 117.49452207557167,
+              "peak_rss_mib": 15.015625
+            },
+            "alacritty": {
+              "ms_per_replay": 22.870729236842106,
+              "mib_per_s": 65.58601540276526,
+              "peak_rss_mib": 36.265625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.15985444251085593,
+              "bootstrap_95": [
+                0.1581361865392809,
+                0.16098010528376136
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.09006824858900807,
+              "bootstrap_95": [
+                0.08818838685624436,
+                0.09242521139700095
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.7461063045012637,
+              "bootstrap_95": [
+                1.708314115936284,
+                1.801791121962275
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "vtebench_scrolling",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 2.26676625,
+              "mib_per_s": 661.7356333058162,
+              "peak_rss_mib": 4.40625
+            },
+            "ghostty": {
+              "ms_per_replay": 12.807611111111111,
+              "mib_per_s": 117.11785960605022,
+              "peak_rss_mib": 15.015625
+            },
+            "alacritty": {
+              "ms_per_replay": 23.255683944444446,
+              "mib_per_s": 64.50036058209912,
+              "peak_rss_mib": 36.25
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.17779528794218996,
+              "bootstrap_95": [
+                0.17642674011342319,
+                0.17830526732171267
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.09729098919614215,
+              "bootstrap_95": [
+                0.0937802221496039,
+                0.10154509581323336
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.8143579284533182,
+              "bootstrap_95": [
+                1.7701266141497827,
+                1.8866217165725907
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "vtebench_scrolling",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.1249184929577465,
+              "mib_per_s": 1333.4299412716136,
+              "peak_rss_mib": 4.5625
+            },
+            "ghostty": {
+              "ms_per_replay": 13.060112676056338,
+              "mib_per_s": 114.85352670425378,
+              "peak_rss_mib": 15.03125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.08633771953491083,
+              "bootstrap_95": [
+                0.08584761765272858,
+                0.08646493085552084
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vtebench_scrolling_bottom_region",
+      "group": "vtebench",
+      "bytes": 1572864,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "vtebench_scrolling_bottom_region",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.48488496000000003,
+              "mib_per_s": 3093.5172746954245,
+              "peak_rss_mib": 3.71875
+            },
+            "ghostty": {
+              "ms_per_replay": 15.046826666666666,
+              "mib_per_s": 99.68879373901208,
+              "peak_rss_mib": 4.703125
+            },
+            "alacritty": {
+              "ms_per_replay": 9.074405573333333,
+              "mib_per_s": 165.3000836118679,
+              "peak_rss_mib": 4.171875
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.032394280740467477,
+              "bootstrap_95": [
+                0.032049318926161176,
+                0.03272495268903873
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.05360277497728417,
+              "bootstrap_95": [
+                0.05320417570457872,
+                0.054385129533017953
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 0.6023835253856406,
+              "bootstrap_95": [
+                0.6007265730853775,
+                0.6077481037297897
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "vtebench_scrolling_bottom_region",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.21069747826086957,
+              "mib_per_s": 7119.211925938735,
+              "peak_rss_mib": 3.71875
+            },
+            "ghostty": {
+              "ms_per_replay": 14.851318840579712,
+              "mib_per_s": 101.00113101749612,
+              "peak_rss_mib": 4.6875
+            },
+            "alacritty": {
+              "ms_per_replay": 9.003522347826088,
+              "mib_per_s": 166.6014635219045,
+              "peak_rss_mib": 4.171875
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.014213666773260136,
+              "bootstrap_95": [
+                0.014036214008628468,
+                0.014622010020825653
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.023401455402822572,
+              "bootstrap_95": [
+                0.02320791063282444,
+                0.023884605639331268
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 0.606243960181158,
+              "bootstrap_95": [
+                0.6014057857898917,
+                0.6123810778358664
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "vtebench_scrolling_bottom_region",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.6779114861111111,
+              "mib_per_s": 2212.6782489036436,
+              "peak_rss_mib": 3.765625
+            },
+            "ghostty": {
+              "ms_per_replay": 15.160319444444443,
+              "mib_per_s": 98.94250615871294,
+              "peak_rss_mib": 4.703125
+            },
+            "alacritty": {
+              "ms_per_replay": 9.045325222222221,
+              "mib_per_s": 165.83151662859566,
+              "peak_rss_mib": 4.171875
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.044950856723005875,
+              "bootstrap_95": [
+                0.04427956458739328,
+                0.04511981594549477
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.07465184376630923,
+              "bootstrap_95": [
+                0.07411438089878569,
+                0.0753393969238401
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 0.6039946368211245,
+              "bootstrap_95": [
+                0.5966447643381891,
+                0.6081181536763743
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "vtebench_scrolling_bottom_region",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.5940147464788732,
+              "mib_per_s": 2525.1898355916474,
+              "peak_rss_mib": 3.84375
+            },
+            "ghostty": {
+              "ms_per_replay": 15.666225352112678,
+              "mib_per_s": 95.74737796030213,
+              "peak_rss_mib": 4.703125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.03814392737544146,
+              "bootstrap_95": [
+                0.03777615385104283,
+                0.03907404325684543
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vtebench_scrolling_bottom_small_region",
+      "group": "vtebench",
+      "bytes": 1572864,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "vtebench_scrolling_bottom_small_region",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.381325,
+              "mib_per_s": 3933.6523962499177,
+              "peak_rss_mib": 3.703125
+            },
+            "ghostty": {
+              "ms_per_replay": 13.367633333333334,
+              "mib_per_s": 112.21133633727237,
+              "peak_rss_mib": 4.65625
+            },
+            "alacritty": {
+              "ms_per_replay": 39.050076366666666,
+              "mib_per_s": 38.41221681400877,
+              "peak_rss_mib": 4.15625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.028611466627260728,
+              "bootstrap_95": [
+                0.0284343729173661,
+                0.029000855665372836
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.00971664508958066,
+              "bootstrap_95": [
+                0.009673428414386901,
+                0.010038954983025816
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 2.9219215953355664,
+              "bootstrap_95": [
+                2.9008776056373224,
+                2.9490487555557783
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "vtebench_scrolling_bottom_small_region",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.18249230303030303,
+              "mib_per_s": 8219.524742097881,
+              "peak_rss_mib": 3.703125
+            },
+            "ghostty": {
+              "ms_per_replay": 13.374878787878787,
+              "mib_per_s": 112.150549084557,
+              "peak_rss_mib": 4.65625
+            },
+            "alacritty": {
+              "ms_per_replay": 39.01604039393939,
+              "mib_per_s": 38.44572603613063,
+              "peak_rss_mib": 4.15625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.013675925989276519,
+              "bootstrap_95": [
+                0.013426656399367558,
+                0.01390778083562672
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.004689668447953561,
+              "bootstrap_95": [
+                0.004608348739654451,
+                0.004801309995615488
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 2.918052318052318,
+              "bootstrap_95": [
+                2.896663795573953,
+                2.936366863028163
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "vtebench_scrolling_bottom_small_region",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.6712326764705882,
+              "mib_per_s": 2234.694544203595,
+              "peak_rss_mib": 3.75
+            },
+            "ghostty": {
+              "ms_per_replay": 13.330735294117646,
+              "mib_per_s": 112.52192522807754,
+              "peak_rss_mib": 4.65625
+            },
+            "alacritty": {
+              "ms_per_replay": 38.758496470588234,
+              "mib_per_s": 38.70119165066866,
+              "peak_rss_mib": 4.15625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.05018451147593242,
+              "bootstrap_95": [
+                0.049894203997868154,
+                0.050522914332381645
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.017186068614835535,
+              "bootstrap_95": [
+                0.017110668676116998,
+                0.017420119678047366
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 2.9101191207502155,
+              "bootstrap_95": [
+                2.8937903028755456,
+                2.9348538624982368
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "vtebench_scrolling_bottom_small_region",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.4540913717948718,
+              "mib_per_s": 3303.2999373474113,
+              "peak_rss_mib": 3.890625
+            },
+            "ghostty": {
+              "ms_per_replay": 13.660025641025642,
+              "mib_per_s": 109.80945712832313,
+              "peak_rss_mib": 4.6875
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.033222582627729196,
+              "bootstrap_95": [
+                0.033013437783597985,
+                0.03378807524375807
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vtebench_scrolling_fullscreen",
+      "group": "vtebench",
+      "bytes": 1059448,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "vtebench_scrolling_fullscreen",
+          "group": "vtebench",
+          "bytes": 1059448,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.19203855555555557,
+              "mib_per_s": 5261.278623165208,
+              "peak_rss_mib": 5.125
+            },
+            "ghostty": {
+              "ms_per_replay": 0.4272962962962963,
+              "mib_per_s": 2364.5614434892223,
+              "peak_rss_mib": 14.546875
+            },
+            "alacritty": {
+              "ms_per_replay": 4.106562703703704,
+              "mib_per_s": 246.0374819692194,
+              "peak_rss_mib": 35.65625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.449323876112331,
+              "bootstrap_95": [
+                0.44679497441468224,
+                0.4534187418655098
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.046761142045507596,
+              "bootstrap_95": [
+                0.04638178084709149,
+                0.04733142377770601
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 9.588848974752002,
+              "bootstrap_95": [
+                9.571187042660883,
+                9.735095414719627
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "vtebench_scrolling_fullscreen",
+          "group": "vtebench",
+          "bytes": 1059448,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.15254670731707315,
+              "mib_per_s": 6623.33763171883,
+              "peak_rss_mib": 5.09375
+            },
+            "ghostty": {
+              "ms_per_replay": 0.4041585365853658,
+              "mib_per_s": 2499.9307343705213,
+              "peak_rss_mib": 14.546875
+            },
+            "alacritty": {
+              "ms_per_replay": 4.101904451219512,
+              "mib_per_s": 246.31688991867728,
+              "peak_rss_mib": 35.65625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.3781800649922556,
+              "bootstrap_95": [
+                0.3729813954881812,
+                0.3798819216258975
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.03711552537832333,
+              "bootstrap_95": [
+                0.037075678145212766,
+                0.037502395711997726
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 10.139654415980205,
+              "bootstrap_95": [
+                10.0493188232122,
+                10.231731282611333
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "vtebench_scrolling_fullscreen",
+          "group": "vtebench",
+          "bytes": 1059448,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.14257160256410256,
+              "mib_per_s": 7086.743285456796,
+              "peak_rss_mib": 4.984375
+            },
+            "ghostty": {
+              "ms_per_replay": 0.3993846153846154,
+              "mib_per_s": 2529.812887747225,
+              "peak_rss_mib": 14.546875
+            },
+            "alacritty": {
+              "ms_per_replay": 4.085633,
+              "mib_per_s": 247.29787212115448,
+              "peak_rss_mib": 35.65625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.35717547242576164,
+              "bootstrap_95": [
+                0.351950217619214,
+                0.3588211473928756
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.03477826080627083,
+              "bootstrap_95": [
+                0.03473123362501568,
+                0.0350744492665981
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 10.230271747547754,
+              "bootstrap_95": [
+                10.127229151443911,
+                10.297742962843815
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "vtebench_scrolling_fullscreen",
+          "group": "vtebench",
+          "bytes": 1059448,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.3326019454545454,
+              "mib_per_s": 3037.7704068662742,
+              "peak_rss_mib": 5.421875
+            },
+            "ghostty": {
+              "ms_per_replay": 0.5610090909090909,
+              "mib_per_s": 1800.9839119196993,
+              "peak_rss_mib": 14.546875
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.5966629957026846,
+              "bootstrap_95": [
+                0.5860716685150361,
+                0.5989802449431615
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vtebench_scrolling_top_region",
+      "group": "vtebench",
+      "bytes": 1572864,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "vtebench_scrolling_top_region",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.654647,
+              "mib_per_s": 2291.311195193746,
+              "peak_rss_mib": 3.71875
+            },
+            "ghostty": {
+              "ms_per_replay": 14.957157894736842,
+              "mib_per_s": 100.28643212543898,
+              "peak_rss_mib": 4.640625
+            },
+            "alacritty": {
+              "ms_per_replay": 72.860182,
+              "mib_per_s": 20.587376517945014,
+              "peak_rss_mib": 4.15625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.04360097669618507,
+              "bootstrap_95": [
+                0.04303530799282538,
+                0.04449158171338356
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.008932934907545176,
+              "bootstrap_95": [
+                0.008852331406073785,
+                0.009086998897249834
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 4.874721710136493,
+              "bootstrap_95": [
+                4.844430193090037,
+                4.900408049251191
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "vtebench_scrolling_top_region",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.24409652631578946,
+              "mib_per_s": 6145.109980219215,
+              "peak_rss_mib": 3.71875
+            },
+            "ghostty": {
+              "ms_per_replay": 14.958473684210526,
+              "mib_per_s": 100.27761064842669,
+              "peak_rss_mib": 4.640625
+            },
+            "alacritty": {
+              "ms_per_replay": 72.83587721052632,
+              "mib_per_s": 20.594246372077993,
+              "peak_rss_mib": 4.140625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.01631827761768545,
+              "bootstrap_95": [
+                0.015948060929547994,
+                0.016496253522820095
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.0033633137692245505,
+              "bootstrap_95": [
+                0.0032578605864071837,
+                0.0033805130262909225
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 4.872926914973321,
+              "bootstrap_95": [
+                4.8287943484647124,
+                4.88890533559171
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "vtebench_scrolling_top_region",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.7327036111111112,
+              "mib_per_s": 2047.2125116529987,
+              "peak_rss_mib": 3.75
+            },
+            "ghostty": {
+              "ms_per_replay": 15.037666666666667,
+              "mib_per_s": 99.74951787733026,
+              "peak_rss_mib": 4.640625
+            },
+            "alacritty": {
+              "ms_per_replay": 73.05592122222222,
+              "mib_per_s": 20.532216621254904,
+              "peak_rss_mib": 4.15625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.048851878918277254,
+              "bootstrap_95": [
+                0.048694090395229754,
+                0.04930507942323293
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.01004544679022287,
+              "bootstrap_95": [
+                0.010003819423648454,
+                0.010091780204806928
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 4.860204626104553,
+              "bootstrap_95": [
+                4.844876015953274,
+                4.8967524771130275
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "vtebench_scrolling_top_region",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.7472524637681159,
+              "mib_per_s": 2007.3537027045163,
+              "peak_rss_mib": 3.859375
+            },
+            "ghostty": {
+              "ms_per_replay": 15.285710144927537,
+              "mib_per_s": 98.13086770442034,
+              "peak_rss_mib": 4.6875
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.049035545128883674,
+              "bootstrap_95": [
+                0.04852223302951657,
+                0.04908824072837046
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vtebench_scrolling_top_small_region",
+      "group": "vtebench",
+      "bytes": 1572864,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "vtebench_scrolling_top_small_region",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.5000933636363637,
+              "mib_per_s": 2999.4399227635126,
+              "peak_rss_mib": 3.703125
+            },
+            "ghostty": {
+              "ms_per_replay": 13.485333333333333,
+              "mib_per_s": 111.23195570496341,
+              "peak_rss_mib": 4.65625
+            },
+            "alacritty": {
+              "ms_per_replay": 38.84751515151515,
+              "mib_per_s": 38.61250826853713,
+              "peak_rss_mib": 4.15625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.037086503671114934,
+              "bootstrap_95": [
+                0.0367905071460578,
+                0.03739285104355798
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.012870040543636264,
+              "bootstrap_95": [
+                0.012848769236049573,
+                0.013095346608492785
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 2.8777467192190844,
+              "bootstrap_95": [
+                2.853088550079654,
+                2.8914512384581563
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "vtebench_scrolling_top_small_region",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.20310908823529414,
+              "mib_per_s": 7385.1939026101445,
+              "peak_rss_mib": 3.703125
+            },
+            "ghostty": {
+              "ms_per_replay": 13.532323529411764,
+              "mib_per_s": 110.845709293,
+              "peak_rss_mib": 4.65625
+            },
+            "alacritty": {
+              "ms_per_replay": 38.59498520588235,
+              "mib_per_s": 38.86515286891162,
+              "peak_rss_mib": 4.15625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.014742995511560341,
+              "bootstrap_95": [
+                0.014570744209849043,
+                0.015210943074433094
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.005268831815293566,
+              "bootstrap_95": [
+                0.005183661642460656,
+                0.005311573886338825
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 2.85100142671996,
+              "bootstrap_95": [
+                2.8407013094396922,
+                2.8697603709916217
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "vtebench_scrolling_top_small_region",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.6795233529411765,
+              "mib_per_s": 2207.429654194458,
+              "peak_rss_mib": 3.75
+            },
+            "ghostty": {
+              "ms_per_replay": 13.580323529411764,
+              "mib_per_s": 110.4539223054116,
+              "peak_rss_mib": 4.65625
+            },
+            "alacritty": {
+              "ms_per_replay": 38.849583205882354,
+              "mib_per_s": 38.61045283422448,
+              "peak_rss_mib": 4.15625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.050037346420318325,
+              "bootstrap_95": [
+                0.04958154487511804,
+                0.05038880468346239
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.017526559449109264,
+              "bootstrap_95": [
+                0.017482280875175258,
+                0.017680021609195413
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 2.853426923995276,
+              "bootstrap_95": [
+                2.818114981614691,
+                2.8723373665232157
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "vtebench_scrolling_top_small_region",
+          "group": "vtebench",
+          "bytes": 1572864,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.5645061756756756,
+              "mib_per_s": 2657.1897078089564,
+              "peak_rss_mib": 3.90625
+            },
+            "ghostty": {
+              "ms_per_replay": 13.717662162162162,
+              "mib_per_s": 109.34807857693819,
+              "peak_rss_mib": 4.6875
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.04109295473285082,
+              "bootstrap_95": [
+                0.04096265199825332,
+                0.04123643785816425
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vtebench_sync_medium_cells",
+      "group": "vtebench",
+      "bytes": 1116918,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": false,
+        "alacritty/ghostty": false
+      },
+      "modes": {
+        "stream": {
+          "id": "vtebench_sync_medium_cells",
+          "group": "vtebench",
+          "bytes": 1116918,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.1797389333333332,
+              "mib_per_s": 902.8912923321082,
+              "peak_rss_mib": 3.8125
+            },
+            "ghostty": {
+              "ms_per_replay": 3.9522266666666663,
+              "mib_per_s": 269.51288475319467,
+              "peak_rss_mib": 4.59375
+            },
+            "alacritty": {
+              "ms_per_replay": 5.850503293333333,
+              "mib_per_s": 182.06570558563865,
+              "peak_rss_mib": 3.890625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.2991185301840796,
+              "bootstrap_95": [
+                0.29701352142434195,
+                0.3002101925731008
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.20196855312510817,
+              "bootstrap_95": [
+                0.2014278177792304,
+                0.20329030447651705
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.4777504608063272,
+              "bootstrap_95": [
+                1.4757778620981443,
+                1.4879154258547784
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "vtebench_sync_medium_cells",
+          "group": "vtebench",
+          "bytes": 1116918,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.1232907108433736,
+              "mib_per_s": 948.2638820471462,
+              "peak_rss_mib": 3.8125
+            },
+            "ghostty": {
+              "ms_per_replay": 3.913855421686747,
+              "mib_per_s": 272.15517574555145,
+              "peak_rss_mib": 4.59375
+            },
+            "alacritty": {
+              "ms_per_replay": 5.70683634939759,
+              "mib_per_s": 186.649124824523,
+              "peak_rss_mib": 3.890625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.2875679700324607,
+              "bootstrap_95": [
+                0.28562489339640584,
+                0.28862907011400046
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.1973564701824682,
+              "bootstrap_95": [
+                0.1961013489462741,
+                0.1975697075077665
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.4561346351584872,
+              "bootstrap_95": [
+                1.4464438421469197,
+                1.4606212255430002
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "vtebench_sync_medium_cells",
+          "group": "vtebench",
+          "bytes": 1116918,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.1073403373493975,
+              "mib_per_s": 961.922883330983,
+              "peak_rss_mib": 3.8125
+            },
+            "ghostty": {
+              "ms_per_replay": 3.911674698795181,
+              "mib_per_s": 272.30689976851,
+              "peak_rss_mib": 4.59375
+            },
+            "alacritty": {
+              "ms_per_replay": 5.545571277108434,
+              "mib_per_s": 192.07687664727646,
+              "peak_rss_mib": 3.9375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.28518360076775434,
+              "bootstrap_95": [
+                0.28196383701554506,
+                0.2858989342496794
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.1997518685187383,
+              "bootstrap_95": [
+                0.19772222555488284,
+                0.20125239236132492
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.4234452711854972,
+              "bootstrap_95": [
+                1.407023742905841,
+                1.4294621322023353
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "capture": {
+          "id": "vtebench_sync_medium_cells",
+          "group": "vtebench",
+          "bytes": 1116918,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.4916496610169492,
+              "mib_per_s": 714.092617032903,
+              "peak_rss_mib": 4.03125
+            },
+            "ghostty": {
+              "ms_per_replay": 4.298118644067797,
+              "mib_per_s": 247.82378020252582,
+              "peak_rss_mib": 4.71875
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.3458655541549271,
+              "bootstrap_95": [
+                0.3442128178061711,
+                0.34809038973421796
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vtebench_unicode",
+      "group": "vtebench",
+      "bytes": 1106384,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": false,
+        "alacritty/ghostty": false
+      },
+      "modes": {
+        "stream": {
+          "id": "vtebench_unicode",
+          "group": "vtebench",
+          "bytes": 1106384,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.4668875813953488,
+              "mib_per_s": 2259.923045563627,
+              "peak_rss_mib": 3.71875
+            },
+            "ghostty": {
+              "ms_per_replay": 0.894796511627907,
+              "mib_per_s": 1179.1843074613805,
+              "peak_rss_mib": 4.390625
+            },
+            "alacritty": {
+              "ms_per_replay": 3.4812466220930234,
+              "mib_per_s": 303.08970303529907,
+              "peak_rss_mib": 3.75
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.521334421114217,
+              "bootstrap_95": [
+                0.5187309062077571,
+                0.5227372861525662
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.1338593931983715,
+              "bootstrap_95": [
+                0.13148403574569753,
+                0.13471028892558906
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 3.8829263198168698,
+              "bootstrap_95": [
+                3.8662525610308878,
+                3.9534509766945845
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "vtebench_unicode",
+          "group": "vtebench",
+          "bytes": 1106384,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.40591208139534884,
+              "mib_per_s": 2599.4052733186345,
+              "peak_rss_mib": 3.71875
+            },
+            "ghostty": {
+              "ms_per_replay": 0.83425,
+              "mib_per_s": 1264.7647646182947,
+              "peak_rss_mib": 4.390625
+            },
+            "alacritty": {
+              "ms_per_replay": 3.458029319767442,
+              "mib_per_s": 305.1246554941794,
+              "peak_rss_mib": 3.765625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.4865513298966915,
+              "bootstrap_95": [
+                0.4842687834080186,
+                0.4870786393001158
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.11726015624393492,
+              "bootstrap_95": [
+                0.11676057615658109,
+                0.11779336915126774
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 4.141092975652549,
+              "bootstrap_95": [
+                4.113357909485585,
+                4.167822434744891
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "vtebench_unicode",
+          "group": "vtebench",
+          "bytes": 1106384,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.38886465680473375,
+              "mib_per_s": 2713.360513533736,
+              "peak_rss_mib": 3.71875
+            },
+            "ghostty": {
+              "ms_per_replay": 0.8328165680473373,
+              "mib_per_s": 1266.941659622265,
+              "peak_rss_mib": 4.390625
+            },
+            "alacritty": {
+              "ms_per_replay": 3.4573098875739645,
+              "mib_per_s": 305.1881489348384,
+              "peak_rss_mib": 3.765625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.46551814099113137,
+              "bootstrap_95": [
+                0.4637562753783684,
+                0.46965846085922425
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.11229912971822838,
+              "bootstrap_95": [
+                0.11188160850721429,
+                0.113574006648417
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 4.152614876726154,
+              "bootstrap_95": [
+                4.119661814133564,
+                4.182209265892372
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "capture": {
+          "id": "vtebench_unicode",
+          "group": "vtebench",
+          "bytes": 1106384,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.7888695691056911,
+              "mib_per_s": 1337.5214943060485,
+              "peak_rss_mib": 3.96875
+            },
+            "ghostty": {
+              "ms_per_replay": 1.0631869918699188,
+              "mib_per_s": 992.4218533064105,
+              "peak_rss_mib": 4.59375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.7412675066149775,
+              "bootstrap_95": [
+                0.7390428844098336,
+                0.7452683415773143
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ghostty_mixed",
+      "group": "ghostty-generator",
+      "bytes": 4194252,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": false,
+        "alacritty/ghostty": false
+      },
+      "modes": {
+        "stream": {
+          "id": "ghostty_mixed",
+          "group": "ghostty-generator",
+          "bytes": 4194252,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 16.502055833333333,
+              "mib_per_s": 242.39103596146157,
+              "peak_rss_mib": 18.203125
+            },
+            "ghostty": {
+              "ms_per_replay": 37.051833333333335,
+              "mib_per_s": 107.95553280590381,
+              "peak_rss_mib": 22.984375
+            },
+            "alacritty": {
+              "ms_per_replay": 38.94056916666666,
+              "mib_per_s": 102.71936169745372,
+              "peak_rss_mib": 41.9375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.4458182545568966,
+              "bootstrap_95": [
+                0.4443202704524013,
+                0.4485096019889354
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.42224850122823826,
+              "bootstrap_95": [
+                0.42105638050414373,
+                0.42635583638514923
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.0519599846400338,
+              "bootstrap_95": [
+                1.048945344211449,
+                1.0617393851982802
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "ghostty_mixed",
+          "group": "ghostty-generator",
+          "bytes": 4194252,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 16.197729,
+              "mib_per_s": 246.94513711987327,
+              "peak_rss_mib": 18.296875
+            },
+            "ghostty": {
+              "ms_per_replay": 36.932,
+              "mib_per_s": 108.30581633638977,
+              "peak_rss_mib": 22.984375
+            },
+            "alacritty": {
+              "ms_per_replay": 38.98812483333334,
+              "mib_per_s": 102.59407001579476,
+              "peak_rss_mib": 41.9375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.44086634141934317,
+              "bootstrap_95": [
+                0.4321898153095391,
+                0.44170203656823936
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.41568527353640544,
+              "bootstrap_95": [
+                0.41397506738623124,
+                0.4179962101454543
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.0560701585580703,
+              "bootstrap_95": [
+                1.0455940656847595,
+                1.0627974268162441
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "ghostty_mixed",
+          "group": "ghostty-generator",
+          "bytes": 4194252,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 16.118374714285714,
+              "mib_per_s": 248.16090206603715,
+              "peak_rss_mib": 18.4375
+            },
+            "ghostty": {
+              "ms_per_replay": 36.752428571428574,
+              "mib_per_s": 108.83499579249894,
+              "peak_rss_mib": 23.0
+            },
+            "alacritty": {
+              "ms_per_replay": 38.92521442857142,
+              "mib_per_s": 102.75988116328914,
+              "peak_rss_mib": 41.9375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.43782163578950645,
+              "bootstrap_95": [
+                0.43496584341936906,
+                0.4387436048929711
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.4135039385195129,
+              "bootstrap_95": [
+                0.41086847831280365,
+                0.4165438375920261
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.0588088649338125,
+              "bootstrap_95": [
+                1.050731475057845,
+                1.0678444028966017
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "capture": {
+          "id": "ghostty_mixed",
+          "group": "ghostty-generator",
+          "bytes": 4194252,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 19.8634082,
+              "mib_per_s": 201.3728142049433,
+              "peak_rss_mib": 18.390625
+            },
+            "ghostty": {
+              "ms_per_replay": 42.674,
+              "mib_per_s": 93.73272739690555,
+              "peak_rss_mib": 23.578125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.46524401393427633,
+              "bootstrap_95": [
+                0.46436895093379243,
+                0.4675921739866931
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ghostty_plain",
+      "group": "ghostty-generator",
+      "bytes": 4194295,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "ghostty_plain",
+          "group": "ghostty-generator",
+          "bytes": 4194295,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.9555524226804124,
+              "mib_per_s": 4186.051253693448,
+              "peak_rss_mib": 7.359375
+            },
+            "ghostty": {
+              "ms_per_replay": 3.6615773195876287,
+              "mib_per_s": 1092.4230373432715,
+              "peak_rss_mib": 17.21875
+            },
+            "alacritty": {
+              "ms_per_replay": 20.509132226804123,
+              "mib_per_s": 195.0346495744671,
+              "peak_rss_mib": 38.34375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.25976329102864376,
+              "bootstrap_95": [
+                0.2589435506175461,
+                0.26882335042754874
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.04659207821258499,
+              "bootstrap_95": [
+                0.046393527512279174,
+                0.047391141026378036
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 5.5991278300597225,
+              "bootstrap_95": [
+                5.573633410659853,
+                5.707795701832619
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "ghostty_plain",
+          "group": "ghostty-generator",
+          "bytes": 4194295,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.7230658487394959,
+              "mib_per_s": 5531.987748977836,
+              "peak_rss_mib": 7.375
+            },
+            "ghostty": {
+              "ms_per_replay": 3.620705882352941,
+              "mib_per_s": 1104.7545829189887,
+              "peak_rss_mib": 17.21875
+            },
+            "alacritty": {
+              "ms_per_replay": 20.53909836134454,
+              "mib_per_s": 194.75009791370914,
+              "peak_rss_mib": 38.34375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.20074504667075818,
+              "bootstrap_95": [
+                0.19880652811294275,
+                0.2056846399474911
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.0351844340721436,
+              "bootstrap_95": [
+                0.035091024986252044,
+                0.03594265117848696
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 5.675159196405362,
+              "bootstrap_95": [
+                5.63098922072012,
+                5.752277648273375
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "ghostty_plain",
+          "group": "ghostty-generator",
+          "bytes": 4194295,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 0.66617446875,
+              "mib_per_s": 6004.42017004446,
+              "peak_rss_mib": 7.34375
+            },
+            "ghostty": {
+              "ms_per_replay": 3.6064453125,
+              "mib_per_s": 1109.1229924011643,
+              "peak_rss_mib": 17.234375
+            },
+            "alacritty": {
+              "ms_per_replay": 20.500376640625,
+              "mib_per_s": 195.11794768709206,
+              "peak_rss_mib": 38.65625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.18668520010508802,
+              "bootstrap_95": [
+                0.18161248556696394,
+                0.18844020642334083
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.032495718514257026,
+              "bootstrap_95": [
+                0.03228515531944589,
+                0.032878426939655585
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 5.6871027466452775,
+              "bootstrap_95": [
+                5.63779123838072,
+                5.744916827217795
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "ghostty_plain",
+          "group": "ghostty-generator",
+          "bytes": 4194295,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.485921875,
+              "mib_per_s": 2691.925789793728,
+              "peak_rss_mib": 7.59375
+            },
+            "ghostty": {
+              "ms_per_replay": 4.145953125,
+              "mib_per_s": 964.7941730964825,
+              "peak_rss_mib": 17.21875
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.3587162255361968,
+              "bootstrap_95": [
+                0.3505876367711682,
+                0.3612600452067544
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ghostty_styled_ascii",
+      "group": "ghostty-generator",
+      "bytes": 4194271,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "ghostty_styled_ascii",
+          "group": "ghostty-generator",
+          "bytes": 4194271,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 6.840663866666667,
+              "mib_per_s": 584.7339683270641,
+              "peak_rss_mib": 9.109375
+            },
+            "ghostty": {
+              "ms_per_replay": 16.305533333333333,
+              "mib_per_s": 245.313566074557,
+              "peak_rss_mib": 18.984375
+            },
+            "alacritty": {
+              "ms_per_replay": 23.864913733333335,
+              "mib_per_s": 167.60875708344167,
+              "peak_rss_mib": 38.3125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.4198250018560222,
+              "bootstrap_95": [
+                0.41776140894088426,
+                0.4208482509423051
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.28718252563499735,
+              "bootstrap_95": [
+                0.2824790621626224,
+                0.2880251241771667
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.4632373684318094,
+              "bootstrap_95": [
+                1.4550911694062285,
+                1.4740288023097465
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "ghostty_styled_ascii",
+          "group": "ghostty-generator",
+          "bytes": 4194271,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 6.6913722,
+              "mib_per_s": 597.7800082242561,
+              "peak_rss_mib": 9.078125
+            },
+            "ghostty": {
+              "ms_per_replay": 16.145133333333334,
+              "mib_per_s": 247.7507274894535,
+              "peak_rss_mib": 18.984375
+            },
+            "alacritty": {
+              "ms_per_replay": 23.72653066666667,
+              "mib_per_s": 168.5863215715352,
+              "peak_rss_mib": 38.3125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.41398637651629827,
+              "bootstrap_95": [
+                0.4114036194573704,
+                0.41936137401111273
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.2826790271051606,
+              "bootstrap_95": [
+                0.27996298152425486,
+                0.28402291183061046
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.4694929208764984,
+              "bootstrap_95": [
+                1.4611299654772756,
+                1.478485961757106
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "ghostty_styled_ascii",
+          "group": "ghostty-generator",
+          "bytes": 4194271,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 6.6590001333333335,
+              "mib_per_s": 600.6860562631152,
+              "peak_rss_mib": 9.234375
+            },
+            "ghostty": {
+              "ms_per_replay": 16.163733333333333,
+              "mib_per_s": 247.4656347181071,
+              "peak_rss_mib": 18.984375
+            },
+            "alacritty": {
+              "ms_per_replay": 23.7633862,
+              "mib_per_s": 168.32485467696344,
+              "peak_rss_mib": 38.296875
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.4119037097519134,
+              "bootstrap_95": [
+                0.41149495664703983,
+                0.41305425859204054
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.28012862410563577,
+              "bootstrap_95": [
+                0.27942967080580683,
+                0.2828867329248671
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.4714118149272446,
+              "bootstrap_95": [
+                1.4552381340177352,
+                1.4728908679871409
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "ghostty_styled_ascii",
+          "group": "ghostty-generator",
+          "bytes": 4194271,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 9.9525333,
+              "mib_per_s": 401.9045611982588,
+              "peak_rss_mib": 9.328125
+            },
+            "ghostty": {
+              "ms_per_replay": 20.0713,
+              "mib_per_s": 199.28796484271365,
+              "peak_rss_mib": 18.953125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.4954366074060013,
+              "bootstrap_95": [
+                0.4932091239402503,
+                0.49685752871701594
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ghostty_unicode",
+      "group": "ghostty-generator",
+      "bytes": 4194209,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "ghostty_unicode",
+          "group": "ghostty-generator",
+          "bytes": 4194209,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 8.47657975,
+              "mib_per_s": 471.87775245551614,
+              "peak_rss_mib": 15.828125
+            },
+            "ghostty": {
+              "ms_per_replay": 17.81941666666667,
+              "mib_per_s": 224.46915495400287,
+              "peak_rss_mib": 21.6875
+            },
+            "alacritty": {
+              "ms_per_replay": 35.64794466666667,
+              "mib_per_s": 112.20589120472177,
+              "peak_rss_mib": 43.109375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.47659336898095256,
+              "bootstrap_95": [
+                0.47117052869642595,
+                0.4781266275474912
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.23766515608557665,
+              "bootstrap_95": [
+                0.23709263092877086,
+                0.23884088478620366
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 1.995442988781301,
+              "bootstrap_95": [
+                1.985684990490893,
+                2.0086410937507306
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "ghostty_unicode",
+          "group": "ghostty-generator",
+          "bytes": 4194209,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 8.157760583333333,
+              "mib_per_s": 490.3195380742031,
+              "peak_rss_mib": 15.8125
+            },
+            "ghostty": {
+              "ms_per_replay": 17.22266666666667,
+              "mib_per_s": 232.2468104594686,
+              "peak_rss_mib": 21.6875
+            },
+            "alacritty": {
+              "ms_per_replay": 35.594468666666664,
+              "mib_per_s": 112.37446577439032,
+              "peak_rss_mib": 43.109375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.474898852056893,
+              "bootstrap_95": [
+                0.4700821816041718,
+                0.47637021771501425
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.22861457619240605,
+              "bootstrap_95": [
+                0.22824511712663523,
+                0.23033121235256948
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 2.0629021457020467,
+              "bootstrap_95": [
+                2.0602119590462182,
+                2.0771857076173528
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "ghostty_unicode",
+          "group": "ghostty-generator",
+          "bytes": 4194209,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 8.02552075,
+              "mib_per_s": 498.39873642342036,
+              "peak_rss_mib": 15.8125
+            },
+            "ghostty": {
+              "ms_per_replay": 17.143833333333333,
+              "mib_per_s": 233.3147624086372,
+              "peak_rss_mib": 21.6875
+            },
+            "alacritty": {
+              "ms_per_replay": 35.596909833333335,
+              "mib_per_s": 112.36675935264421,
+              "peak_rss_mib": 43.109375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.468016059941556,
+              "bootstrap_95": [
+                0.4662088374565133,
+                0.46968997716661554
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.22537044829411737,
+              "bootstrap_95": [
+                0.22493886293441423,
+                0.22647275919167192
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 2.0766956536563743,
+              "bootstrap_95": [
+                2.0651229093662336,
+                2.0778512235240774
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "ghostty_unicode",
+          "group": "ghostty-generator",
+          "bytes": 4194209,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 12.17871375,
+              "mib_per_s": 328.4344704250842,
+              "peak_rss_mib": 15.984375
+            },
+            "ghostty": {
+              "ms_per_replay": 22.588625,
+              "mib_per_s": 177.07626741069637,
+              "peak_rss_mib": 21.65625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.5394831469378947,
+              "bootstrap_95": [
+                0.5377025329797739,
+                0.5421285131623608
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "kitty_ascii",
+      "group": "kitty",
+      "bytes": 2097165,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": false,
+        "alacritty/ghostty": false
+      },
+      "modes": {
+        "stream": {
+          "id": "kitty_ascii",
+          "group": "kitty",
+          "bytes": 2097165,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.510046090909091,
+              "mib_per_s": 1324.4710938339958,
+              "peak_rss_mib": 4.546875
+            },
+            "ghostty": {
+              "ms_per_replay": 3.2009545454545454,
+              "mib_per_s": 624.8174940835048,
+              "peak_rss_mib": 5.375
+            },
+            "alacritty": {
+              "ms_per_replay": 10.812912212121212,
+              "mib_per_s": 184.96519332914872,
+              "peak_rss_mib": 6.828125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.47508332455796054,
+              "bootstrap_95": [
+                0.4684755802753593,
+                0.4781867719382949
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.13961467592519533,
+              "bootstrap_95": [
+                0.13890639005240243,
+                0.14059475134958838
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 3.3830359145167317,
+              "bootstrap_95": [
+                3.36420344576857,
+                3.409025451175588
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "kitty_ascii",
+          "group": "kitty",
+          "bytes": 2097165,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.447170926470588,
+              "mib_per_s": 1382.015324647113,
+              "peak_rss_mib": 4.546875
+            },
+            "ghostty": {
+              "ms_per_replay": 3.130955882352941,
+              "mib_per_s": 638.7865153382762,
+              "peak_rss_mib": 5.375
+            },
+            "alacritty": {
+              "ms_per_replay": 10.780075323529411,
+              "mib_per_s": 185.5286106768414,
+              "peak_rss_mib": 6.8125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.46213750264301656,
+              "bootstrap_95": [
+                0.45802810558280777,
+                0.465383290762227
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.1339429190470698,
+              "bootstrap_95": [
+                0.13203562844445518,
+                0.13528814456060342
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 3.4488443394671275,
+              "bootstrap_95": [
+                3.43149768365631,
+                3.4689735715954217
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "kitty_ascii",
+          "group": "kitty",
+          "bytes": 2097165,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.4422232537313433,
+              "mib_per_s": 1386.756448831101,
+              "peak_rss_mib": 4.546875
+            },
+            "ghostty": {
+              "ms_per_replay": 3.119970149253731,
+              "mib_per_s": 641.0357478081957,
+              "peak_rss_mib": 5.375
+            },
+            "alacritty": {
+              "ms_per_replay": 10.810695940298507,
+              "mib_per_s": 185.00311254807974,
+              "peak_rss_mib": 6.765625
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.46327974116475856,
+              "bootstrap_95": [
+                0.45845640874440635,
+                0.4674934708794982
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.1334412423602244,
+              "bootstrap_95": [
+                0.13202811794845185,
+                0.13433160475388303
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 3.4721525041158645,
+              "bootstrap_95": [
+                3.437686765085774,
+                3.49095172639818
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "capture": {
+          "id": "kitty_ascii",
+          "group": "kitty",
+          "bytes": 2097165,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.7843837368421052,
+              "mib_per_s": 1120.8420904494537,
+              "peak_rss_mib": 4.78125
+            },
+            "ghostty": {
+              "ms_per_replay": 3.4625263157894737,
+              "mib_per_s": 577.616519084881,
+              "peak_rss_mib": 5.375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.5141027587558217,
+              "bootstrap_95": [
+                0.5087910923657498,
+                0.5181871200008148
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "kitty_unicode",
+      "group": "kitty",
+      "bytes": 1897472,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": false,
+        "alacritty/ghostty": false
+      },
+      "modes": {
+        "stream": {
+          "id": "kitty_unicode",
+          "group": "kitty",
+          "bytes": 1897472,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.445075893939394,
+              "mib_per_s": 1252.2320246910801,
+              "peak_rss_mib": 4.75
+            },
+            "ghostty": {
+              "ms_per_replay": 2.351272727272727,
+              "mib_per_s": 769.6131084712342,
+              "peak_rss_mib": 5.21875
+            },
+            "alacritty": {
+              "ms_per_replay": 7.262478515151516,
+              "mib_per_s": 249.16704520705176,
+              "peak_rss_mib": 6.421875
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.6138216605287429,
+              "bootstrap_95": [
+                0.6093274315376807,
+                0.6192454749448716
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.19875247991371395,
+              "bootstrap_95": [
+                0.19773019846955914,
+                0.1999243075070291
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 3.0817346698113206,
+              "bootstrap_95": [
+                3.0545092253968256,
+                3.094657298611605
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "kitty_unicode",
+          "group": "kitty",
+          "bytes": 1897472,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.3064406164383562,
+              "mib_per_s": 1385.1148607376322,
+              "peak_rss_mib": 4.734375
+            },
+            "ghostty": {
+              "ms_per_replay": 2.2011917808219175,
+              "mib_per_s": 822.0866206507062,
+              "peak_rss_mib": 5.21875
+            },
+            "alacritty": {
+              "ms_per_replay": 7.272998890410959,
+              "mib_per_s": 248.80662568033895,
+              "peak_rss_mib": 6.4375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.5914439984769134,
+              "bootstrap_95": [
+                0.5882615678187806,
+                0.5957706757501378
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.17989637341705259,
+              "bootstrap_95": [
+                0.17839207848431168,
+                0.1806217105410995
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 3.3074048491788384,
+              "bootstrap_95": [
+                3.2849762230372352,
+                3.3263871787807444
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "kitty_unicode",
+          "group": "kitty",
+          "bytes": 1897472,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.2562896097560976,
+              "mib_per_s": 1440.4085637955081,
+              "peak_rss_mib": 4.75
+            },
+            "ghostty": {
+              "ms_per_replay": 2.2035487804878047,
+              "mib_per_s": 821.207285503982,
+              "peak_rss_mib": 5.21875
+            },
+            "alacritty": {
+              "ms_per_replay": 7.256490829268293,
+              "mib_per_s": 249.37264513603301,
+              "peak_rss_mib": 6.421875
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.5725259863523916,
+              "bootstrap_95": [
+                0.566709356567331,
+                0.5758347601787819
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.17330433620437508,
+              "bootstrap_95": [
+                0.17287999785772074,
+                0.17377706122994857
+              ],
+              "eligible": false
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 3.295921208029177,
+              "bootstrap_95": [
+                3.276136573023132,
+                3.313546714018108
+              ],
+              "eligible": false
+            }
+          }
+        },
+        "capture": {
+          "id": "kitty_unicode",
+          "group": "kitty",
+          "bytes": 1897472,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.9145484897959184,
+              "mib_per_s": 945.168180458512,
+              "peak_rss_mib": 4.890625
+            },
+            "ghostty": {
+              "ms_per_replay": 2.684469387755102,
+              "mib_per_s": 674.0886376854013,
+              "peak_rss_mib": 5.28125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.7134133068505243,
+              "bootstrap_95": [
+                0.7102139888410263,
+                0.7148630407385475
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "kitty_csi",
+      "group": "kitty",
+      "bytes": 1048638,
+      "checks": 10,
+      "pair_eligibility": {
+        "tsvt/ghostty": true,
+        "tsvt/alacritty": true,
+        "alacritty/ghostty": true
+      },
+      "modes": {
+        "stream": {
+          "id": "kitty_csi",
+          "group": "kitty",
+          "bytes": 1048638,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 2.035389456521739,
+              "mib_per_s": 491.3355154726066,
+              "peak_rss_mib": 3.53125
+            },
+            "ghostty": {
+              "ms_per_replay": 4.598456521739131,
+              "mib_per_s": 217.47713022399003,
+              "peak_rss_mib": 4.515625
+            },
+            "alacritty": {
+              "ms_per_replay": 10.108725478260869,
+              "mib_per_s": 98.9302884877303,
+              "peak_rss_mib": 4.828125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.443002438237638,
+              "bootstrap_95": [
+                0.44165598250222027,
+                0.4475723291086245
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.20161069611000185,
+              "bootstrap_95": [
+                0.20039837421352508,
+                0.20256979013943494
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 2.201050451610495,
+              "bootstrap_95": [
+                2.1907158783847622,
+                2.215526479071003
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-4k": {
+          "id": "kitty_csi",
+          "group": "kitty",
+          "bytes": 1048638,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.9887292083333332,
+              "mib_per_s": 502.8633982027764,
+              "peak_rss_mib": 3.53125
+            },
+            "ghostty": {
+              "ms_per_replay": 4.573979166666667,
+              "mib_per_s": 218.64094508686196,
+              "peak_rss_mib": 4.515625
+            },
+            "alacritty": {
+              "ms_per_replay": 10.117769958333334,
+              "mib_per_s": 98.84185269343222,
+              "peak_rss_mib": 4.828125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.4360152648046224,
+              "bootstrap_95": [
+                0.4324161186663593,
+                0.4383220607844039
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.1968416394500636,
+              "bootstrap_95": [
+                0.1951212614287698,
+                0.1978995201790861
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 2.2191805997768523,
+              "bootstrap_95": [
+                2.1965010407604613,
+                2.2235773905497065
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "stream-64k": {
+          "id": "kitty_csi",
+          "group": "kitty",
+          "bytes": 1048638,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 1.9664331666666668,
+              "mib_per_s": 508.5650225798591,
+              "peak_rss_mib": 3.53125
+            },
+            "ghostty": {
+              "ms_per_replay": 4.564979166666667,
+              "mib_per_s": 219.0720025865654,
+              "peak_rss_mib": 4.515625
+            },
+            "alacritty": {
+              "ms_per_replay": 10.070934895833334,
+              "mib_per_s": 99.30151849371734,
+              "peak_rss_mib": 4.84375
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.431600643483023,
+              "bootstrap_95": [
+                0.4288826755033024,
+                0.43328815706724566
+              ],
+              "eligible": true
+            },
+            "tsvt/alacritty": {
+              "median_ratio": 0.19457690609128805,
+              "bootstrap_95": [
+                0.19346687856769865,
+                0.19569808878228295
+              ],
+              "eligible": true
+            },
+            "alacritty/ghostty": {
+              "median_ratio": 2.2185874745005787,
+              "bootstrap_95": [
+                2.211263157894737,
+                2.2236031727931618
+              ],
+              "eligible": true
+            }
+          }
+        },
+        "capture": {
+          "id": "kitty_csi",
+          "group": "kitty",
+          "bytes": 1048638,
+          "engines": {
+            "tsvt": {
+              "ms_per_replay": 2.093704558139535,
+              "mib_per_s": 477.6505471699739,
+              "peak_rss_mib": 3.625
+            },
+            "ghostty": {
+              "ms_per_replay": 4.696441860465116,
+              "mib_per_s": 212.93974407011515,
+              "peak_rss_mib": 4.53125
+            }
+          },
+          "pairs": {
+            "tsvt/ghostty": {
+              "median_ratio": 0.44627993537932437,
+              "bootstrap_95": [
+                0.4414642133043929,
+                0.44855012018449947
+              ],
+              "eligible": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "aggregates": {
+    "stream": {
+      "cases": 26,
+      "engines": {
+        "tsvt": {
+          "geomean_mib_per_s": 1508.458879482196,
+          "inputs": 19,
+          "excluded": [
+            "ghostty_mixed",
+            "kitty_ascii",
+            "kitty_unicode",
+            "vtebench_dense_cells",
+            "vtebench_medium_cells",
+            "vtebench_sync_medium_cells",
+            "vtebench_unicode"
+          ],
+          "by_group": {
+            "alacritty-recording": 920.8698125825338,
+            "ghostty-generator": 1049.2141100282663,
+            "kitty": 491.3355154726068,
+            "vtebench": 3062.6490422714705
+          }
+        },
+        "ghostty": {
+          "geomean_mib_per_s": 257.7949882128588,
+          "inputs": 19,
+          "excluded": [
+            "ghostty_mixed",
+            "kitty_ascii",
+            "kitty_unicode",
+            "vtebench_dense_cells",
+            "vtebench_medium_cells",
+            "vtebench_sync_medium_cells",
+            "vtebench_unicode"
+          ],
+          "by_group": {
+            "alacritty-recording": 206.56307852298232,
+            "ghostty-generator": 391.8227928008334,
+            "kitty": 217.47713022399003,
+            "vtebench": 273.22499128951915
+          }
+        },
+        "alacritty": {
+          "geomean_mib_per_s": 132.6478935126713,
+          "inputs": 19,
+          "excluded": [
+            "ghostty_mixed",
+            "kitty_ascii",
+            "kitty_unicode",
+            "vtebench_dense_cells",
+            "vtebench_medium_cells",
+            "vtebench_sync_medium_cells",
+            "vtebench_unicode"
+          ],
+          "by_group": {
+            "alacritty-recording": 194.83659733643225,
+            "ghostty-generator": 154.22024183077735,
+            "kitty": 98.93028848773025,
+            "vtebench": 92.89288545842389
+          }
+        }
+      },
+      "pairs": {
+        "alacritty/ghostty": {
+          "comparable": 19,
+          "diagnostic": 7,
+          "geomean_ratio": 1.9382769159854938,
+          "min_ratio": 0.6023835253856406,
+          "max_ratio": 9.588848974752002,
+          "by_group": {
+            "alacritty-recording": 1.0591067200150224,
+            "ghostty-generator": 2.53799929352154,
+            "kitty": 2.201050451610495,
+            "vtebench": 2.926019807431076
+          }
+        },
+        "tsvt/alacritty": {
+          "comparable": 19,
+          "diagnostic": 7,
+          "geomean_ratio": 0.0879586126302499,
+          "min_ratio": 0.008932934907545176,
+          "max_ratio": 0.28718252563499735,
+          "by_group": {
+            "alacritty-recording": 0.21175814235197696,
+            "ghostty-generator": 0.14705457349871667,
+            "kitty": 0.20161069611000182,
+            "vtebench": 0.030316731641907985
+          }
+        },
+        "tsvt/ghostty": {
+          "comparable": 26,
+          "diagnostic": 0,
+          "geomean_ratio": 0.2157604946414852,
+          "min_ratio": 0.028611466627260728,
+          "max_ratio": 0.6138216605287429,
+          "by_group": {
+            "alacritty-recording": 0.2238560179462483,
+            "ghostty-generator": 0.39015572125337133,
+            "kitty": 0.5055211974302033,
+            "vtebench": 0.14010164205664602
+          }
+        }
+      }
+    },
+    "stream-4k": {
+      "cases": 26,
+      "engines": {
+        "tsvt": {
+          "geomean_mib_per_s": 1843.657325521022,
+          "inputs": 19,
+          "excluded": [
+            "ghostty_mixed",
+            "kitty_ascii",
+            "kitty_unicode",
+            "vtebench_dense_cells",
+            "vtebench_medium_cells",
+            "vtebench_sync_medium_cells",
+            "vtebench_unicode"
+          ],
+          "by_group": {
+            "alacritty-recording": 944.4512030226045,
+            "ghostty-generator": 1174.8090007115811,
+            "kitty": 502.86339820277624,
+            "vtebench": 4610.939476092255
+          }
+        },
+        "ghostty": {
+          "geomean_mib_per_s": 259.7947796367006,
+          "inputs": 19,
+          "excluded": [
+            "ghostty_mixed",
+            "kitty_ascii",
+            "kitty_unicode",
+            "vtebench_dense_cells",
+            "vtebench_medium_cells",
+            "vtebench_sync_medium_cells",
+            "vtebench_unicode"
+          ],
+          "by_group": {
+            "alacritty-recording": 206.21754798143638,
+            "ghostty-generator": 399.0955048535444,
+            "kitty": 218.64094508686193,
+            "vtebench": 276.5935705946372
+          }
+        },
+        "alacritty": {
+          "geomean_mib_per_s": 132.92931203326452,
+          "inputs": 19,
+          "excluded": [
+            "ghostty_mixed",
+            "kitty_ascii",
+            "kitty_unicode",
+            "vtebench_dense_cells",
+            "vtebench_medium_cells",
+            "vtebench_sync_medium_cells",
+            "vtebench_unicode"
+          ],
+          "by_group": {
+            "alacritty-recording": 195.043451011723,
+            "ghostty-generator": 154.52160834300204,
+            "kitty": 98.84185269343217,
+            "vtebench": 93.21714124999312
+          }
+        }
+      },
+      "pairs": {
+        "alacritty/ghostty": {
+          "comparable": 19,
+          "diagnostic": 7,
+          "geomean_ratio": 1.9516688010291134,
+          "min_ratio": 0.606243960181158,
+          "max_ratio": 10.139654415980205,
+          "by_group": {
+            "alacritty-recording": 1.056986615135303,
+            "ghostty-generator": 2.58151542764312,
+            "kitty": 2.2191805997768523,
+            "vtebench": 2.957512777719416
+          }
+        },
+        "tsvt/alacritty": {
+          "comparable": 19,
+          "diagnostic": 7,
+          "geomean_ratio": 0.07219528952772364,
+          "min_ratio": 0.0033633137692245505,
+          "max_ratio": 0.2826790271051606,
+          "by_group": {
+            "alacritty-recording": 0.20685643340717297,
+            "ghostty-generator": 0.13149705453902702,
+            "kitty": 0.1968416394500636,
+            "vtebench": 0.020248367469316218
+          }
+        },
+        "tsvt/ghostty": {
+          "comparable": 26,
+          "diagnostic": 0,
+          "geomean_ratio": 0.18561251510625493,
+          "min_ratio": 0.013675925989276519,
+          "max_ratio": 0.5914439984769134,
+          "by_group": {
+            "alacritty-recording": 0.21881320247915736,
+            "ghostty-generator": 0.36319071536121,
+            "kitty": 0.4921099870270802,
+            "vtebench": 0.10565232091112019
+          }
+        }
+      }
+    },
+    "stream-64k": {
+      "cases": 26,
+      "engines": {
+        "tsvt": {
+          "geomean_mib_per_s": 1448.020956798524,
+          "inputs": 19,
+          "excluded": [
+            "ghostty_mixed",
+            "kitty_ascii",
+            "kitty_unicode",
+            "vtebench_dense_cells",
+            "vtebench_medium_cells",
+            "vtebench_sync_medium_cells",
+            "vtebench_unicode"
+          ],
+          "by_group": {
+            "alacritty-recording": 945.4540291061154,
+            "ghostty-generator": 1215.9018507610547,
+            "kitty": 508.565022579859,
+            "vtebench": 2558.7310648323914
+          }
+        },
+        "ghostty": {
+          "geomean_mib_per_s": 260.06422835803085,
+          "inputs": 19,
+          "excluded": [
+            "ghostty_mixed",
+            "kitty_ascii",
+            "kitty_unicode",
+            "vtebench_dense_cells",
+            "vtebench_medium_cells",
+            "vtebench_sync_medium_cells",
+            "vtebench_unicode"
+          ],
+          "by_group": {
+            "alacritty-recording": 206.87605241248664,
+            "ghostty-generator": 400.0788637774132,
+            "kitty": 219.07200258656545,
+            "vtebench": 276.1798983224868
+          }
+        },
+        "alacritty": {
+          "geomean_mib_per_s": 132.74015646956136,
+          "inputs": 19,
+          "excluded": [
+            "ghostty_mixed",
+            "kitty_ascii",
+            "kitty_unicode",
+            "vtebench_dense_cells",
+            "vtebench_medium_cells",
+            "vtebench_sync_medium_cells",
+            "vtebench_unicode"
+          ],
+          "by_group": {
+            "alacritty-recording": 194.81045074073901,
+            "ghostty-generator": 154.53532665922307,
+            "kitty": 99.30151849371738,
+            "vtebench": 92.94261789562493
+          }
+        }
+      },
+      "pairs": {
+        "alacritty/ghostty": {
+          "comparable": 19,
+          "diagnostic": 7,
+          "geomean_ratio": 1.9593546069190162,
+          "min_ratio": 0.6039946368211245,
+          "max_ratio": 10.230271747547754,
+          "by_group": {
+            "alacritty-recording": 1.0595726795974842,
+            "ghostty-generator": 2.5901965613647366,
+            "kitty": 2.2185874745005787,
+            "vtebench": 2.9752244018322367
+          }
+        },
+        "tsvt/alacritty": {
+          "comparable": 19,
+          "diagnostic": 7,
+          "geomean_ratio": 0.09157843245356957,
+          "min_ratio": 0.01004544679022287,
+          "max_ratio": 0.28012862410563577,
+          "by_group": {
+            "alacritty-recording": 0.20603027685153047,
+            "ghostty-generator": 0.1270652709728293,
+            "kitty": 0.19457690609128808,
+            "vtebench": 0.036259575115010316
+          }
+        },
+        "tsvt/ghostty": {
+          "comparable": 26,
+          "diagnostic": 0,
+          "geomean_ratio": 0.22060546755902738,
+          "min_ratio": 0.044950856723005875,
+          "max_ratio": 0.5725259863523916,
+          "by_group": {
+            "alacritty-recording": 0.21872398425698192,
+            "ghostty-generator": 0.3542957086930483,
+            "kitty": 0.4855569768871542,
+            "vtebench": 0.15543435090608942
+          }
+        }
+      }
+    },
+    "capture": {
+      "cases": 26,
+      "engines": {
+        "tsvt": {
+          "geomean_mib_per_s": 999.8319769087567,
+          "inputs": 26,
+          "excluded": [],
+          "by_group": {
+            "alacritty-recording": 633.6546148864979,
+            "ghostty-generator": 517.200453874327,
+            "kitty": 796.8708392266109,
+            "vtebench": 1719.9978912835516
+          }
+        },
+        "ghostty": {
+          "geomean_mib_per_s": 260.68962089484654,
+          "inputs": 26,
+          "excluded": [],
+          "by_group": {
+            "alacritty-recording": 182.03660141333802,
+            "ghostty-generator": 237.6795624295942,
+            "kitty": 436.05149505193754,
+            "vtebench": 291.49232691146716
+          }
+        },
+        "alacritty": {
+          "geomean_mib_per_s": null,
+          "inputs": 0,
+          "excluded": [],
+          "by_group": {
+            "alacritty-recording": null,
+            "ghostty-generator": null,
+            "kitty": null,
+            "vtebench": null
+          }
+        }
+      },
+      "pairs": {
+        "tsvt/ghostty": {
+          "comparable": 26,
+          "diagnostic": 0,
+          "geomean_ratio": 0.2608301694021812,
+          "min_ratio": 0.033222582627729196,
+          "max_ratio": 0.7412675066149775,
+          "by_group": {
+            "alacritty-recording": 0.2871600398765057,
+            "ghostty-generator": 0.4595676473524292,
+            "kitty": 0.5470153337852406,
+            "vtebench": 0.16966278444379387
+          }
+        }
+      }
+    }
+  }
+}

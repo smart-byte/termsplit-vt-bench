@@ -1,0 +1,6 @@
+Package {
+    name: "tsvt-bench"
+    version: "0.1.0"
+    entry: "tsvt_bench.main"
+    deps: [Dep { name: "tsvt", source: .Path { path: "../tsvt" }, caps: [] }]
+}

@@ -1,0 +1,112 @@
+/// FNV-1a digest of everything a renderer shows.
+namespace tsvt_bench
+
+priv const FNV_OFFSET: u64 = 0xCBF2_9CE4_8422_2325
+priv const FNV_PRIME: u64 = 0x100_0000_01B3
+
+@inline(always)
+@overflow(wrap)
+priv fn hash_byte(mut h: u64, value: u8) { h = (h ^ value.to_u64()) * FNV_PRIME }
+
+priv fn hash_bool(mut h: u64, value: bool) { hash_byte(mut h, if value { 1 } else { 0 }) }
+
+priv fn hash_u32(mut h: u64, value: u32) {
+    for i in 0..4 { hash_byte(mut h, (value >> (i * 8).to_u32()).to_u8()) }
+}
+
+priv fn hash_rgb(mut h: u64, c: tsvt.Rgb) {
+    hash_byte(mut h, c.r)
+    hash_byte(mut h, c.g)
+    hash_byte(mut h, c.b)
+}
+
+priv fn hash_color(mut h: u64, c: u32) {
+    if c == tsvt.COLOR_NONE {
+        hash_byte(mut h, 0)
+    } else if c & tsvt.COLOR_RGB != 0 {
+        hash_byte(mut h, 2)
+        hash_byte(mut h, (c >> 16).to_u8())
+        hash_byte(mut h, (c >> 8).to_u8())
+        hash_byte(mut h, c.to_u8())
+    } else {
+        hash_byte(mut h, 1)
+        hash_byte(mut h, c.to_u8())
+    }
+}
+
+priv fn hash_style(mut h: u64, s: tsvt.Style) {
+    hash_color(mut h, s.fg)
+    hash_color(mut h, s.bg)
+    hash_color(mut h, s.underline)
+    for i in 0..8 { hash_bool(mut h, (s.attrs >> i.to_u32()) & 1 != 0) }
+    hash_byte(mut h, ((s.attrs & tsvt.ATTR_UNDERLINE) >> tsvt.ATTR_UNDERLINE_SHIFT).to_u8())
+}
+
+priv fn hash_cell(mut h: u64, t: tsvt.Terminal, cell: u64) {
+    let payload = cell & tsvt.CELL_PAYLOAD
+    let tag = cell & tsvt.CELL_TAG
+    let suffixes: u32 = 0
+    hash_byte(mut h, (tag >> 24).to_u8())
+    if tag == tsvt.TAG_BG_RGB {
+        hash_byte(mut h, (payload >> 16).to_u8())
+        hash_byte(mut h, (payload >> 8).to_u8())
+        hash_byte(mut h, payload.to_u8())
+    } else if tag == tsvt.TAG_BG_PALETTE {
+        hash_byte(mut h, payload.to_u8())
+    } else if tag == tsvt.TAG_CLUSTER {
+        hash_u32(mut h, t.cluster(cell)[0])
+        suffixes = (t.cluster(cell).len() - 1).to_u32()
+    } else {
+        hash_u32(mut h, payload.to_u32())
+    }
+    let style = t.style(cell)
+    hash_byte(mut h, ((cell & tsvt.CELL_WIDTH) >> 26).to_u8())
+    hash_bool(mut h, cell & tsvt.CELL_PROTECTED != 0)
+    hash_byte(mut h, ((cell & tsvt.CELL_SEMANTIC) >> 29).to_u8())
+    hash_bool(mut h, style.link != 0)
+    hash_style(mut h, style)
+    hash_u32(mut h, suffixes)
+    if suffixes != 0 {
+        for scalar in t.cluster(cell)[1..suffixes.to_u64() + 1] { hash_u32(mut h, scalar) }
+    }
+}
+
+priv fn state_hash(t: tsvt.Terminal) -> u64 {
+    let h = FNV_OFFSET
+    hash_u32(mut h, t.cols().to_u32())
+    hash_u32(mut h, t.rows().to_u32())
+    hash_bool(mut h, t.is_alternate())
+    hash_rgb(mut h, t.color(.Background) ?? tsvt.Rgb {})
+    hash_rgb(mut h, t.color(.Foreground) ?? tsvt.Rgb { r: 255, g: 255, b: 255 })
+    let cursor_color = t.color(.Cursor)
+    hash_bool(mut h, cursor_color is .Some(_))
+    if cursor_color is .Some(c) { hash_rgb(mut h, c) }
+    for i in 0..256 { hash_rgb(mut h, t.palette(i.to_u8())) }
+    let c = t.cursor()
+    hash_u32(mut h, c.x.to_u32())
+    hash_u32(mut h, c.y.to_u32())
+    hash_bool(mut h, c.pending_wrap)
+    hash_bool(mut h, true)
+    hash_u32(mut h, c.x.to_u32())
+    hash_u32(mut h, c.y.to_u32())
+    hash_bool(mut h, t.cell(c.x, c.y) & tsvt.CELL_WIDTH == tsvt.WIDTH_TAIL)
+    hash_bool(mut h, c.visible)
+    hash_bool(mut h, c.blinking)
+    hash_bool(mut h, false)
+    hash_byte(mut h, match c.shape {
+        .Bar => 0
+        .Block => 1
+        .Underline => 2
+        .HollowBlock => 3
+    })
+    hash_style(mut h, c.style)
+    for y in 0..t.rows() {
+        let flags = t.row_flags(y)
+        hash_bool(mut h, flags & tsvt.ROW_WRAP != 0)
+        hash_bool(mut h, flags & tsvt.ROW_CONTINUED != 0)
+        for x in 0..t.cols() { hash_cell(mut h, t, t.cell(x, y)) }
+    }
+    let out = FNV_OFFSET
+    for i in 0..8 { hash_byte(mut out, (h >> (i * 8)).to_u8()) }
+    out
+}
